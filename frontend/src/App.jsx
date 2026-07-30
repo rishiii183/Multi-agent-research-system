@@ -970,14 +970,16 @@ function App() {
             <p>ResearchOS AI Agent Pipeline · Powered by Llama 3.3 70B & Tavily API</p>
             
             {/* User Contact Details Footer */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
-              <span>Created by Your Name</span>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <span>Created by Rishi Ghosh</span>
               <span>·</span>
-              <a href="mailto:your.email@example.com" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color='var(--accent-terracotta)'} onMouseOut={e => e.target.style.color='inherit'}>Email</a>
+              <a href="mailto:coderrishi183@gmail.com" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color='var(--accent-terracotta)'} onMouseOut={e => e.target.style.color='inherit'}>Email</a>
               <span>·</span>
-              <a href="https://twitter.com/yourusername" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color='var(--accent-terracotta)'} onMouseOut={e => e.target.style.color='inherit'}>Twitter / X</a>
+              <a href="https://x.com/wasRizzii" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color='var(--accent-terracotta)'} onMouseOut={e => e.target.style.color='inherit'}>X (Twitter)</a>
               <span>·</span>
-              <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color='var(--accent-terracotta)'} onMouseOut={e => e.target.style.color='inherit'}>LinkedIn</a>
+              <a href="https://github.com/rishiii183" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color='var(--accent-terracotta)'} onMouseOut={e => e.target.style.color='inherit'}>GitHub</a>
+              <span>·</span>
+              <a href="https://www.linkedin.com/in/rishighoshofficial/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color='var(--accent-terracotta)'} onMouseOut={e => e.target.style.color='inherit'}>LinkedIn</a>
             </div>
           </div>
         </div>
