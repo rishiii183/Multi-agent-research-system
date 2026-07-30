@@ -693,15 +693,16 @@ function App() {
             <button
               onClick={() => setSelectedAgentDetails(AGENTS[0])}
               style={{
-                display: 'flex', alignItems: 'center', gap: '6px',
-                padding: '4px 10px', borderRadius: '12px',
-                background: 'rgba(218, 119, 86, 0.1)', border: '1px solid rgba(218, 119, 86, 0.25)',
-                fontSize: '11px', color: 'var(--accent-terracotta)', fontWeight: 600,
-                cursor: 'pointer'
+                display: 'flex', alignItems: 'center', gap: '8px',
+                padding: '8px 20px', borderRadius: '999px',
+                background: '#464646', border: 'none',
+                fontSize: '15px', color: '#ff9c59', fontWeight: 500,
+                cursor: 'pointer', fontFamily: 'var(--font-sans)',
+                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)'
               }}
               className="icon-hover"
             >
-              <Network size={13} />
+              <Network size={18} strokeWidth={2.5} color="#ff9c59" />
               <span>4-Agent Architecture</span>
             </button>
           </div>
