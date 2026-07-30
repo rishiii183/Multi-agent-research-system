@@ -69,13 +69,6 @@ const AGENTS = [
   },
 ];
 
-const DEFAULT_PROMPTS = [
-  "Latest AI agent frameworks comparison 2026",
-  "Delhi protest recent news & updates",
-  "Breakthroughs in renewable energy tech",
-  "Quantum computing commercial applications"
-];
-
 // Custom Markdown Component to force all links to open in a NEW TAB (target="_blank")
 const MarkdownLinkRenderer = {
   a: ({ node, href, children, ...props }) => (
@@ -103,30 +96,6 @@ const DiaResearchLogo = ({ size = 26 }) => (
     </span>
   </div>
 );
-
-// Derive dynamic recommendations based on user's search history
-const getRecommendationsFromHistory = (historyItems) => {
-  if (!historyItems || historyItems.length === 0) {
-    return DEFAULT_PROMPTS.map(text => ({ text, isRecent: false }));
-  }
-
-  const recentTopics = [];
-  historyItems.forEach(item => {
-    const trimmed = item.topic.trim();
-    if (trimmed && !recentTopics.some(r => r.text.toLowerCase() === trimmed.toLowerCase())) {
-      recentTopics.push({ text: trimmed, isRecent: true });
-    }
-  });
-
-  const result = [...recentTopics];
-  DEFAULT_PROMPTS.forEach(d => {
-    if (result.length < 5 && !result.some(r => r.text.toLowerCase() === d.toLowerCase())) {
-      result.push({ text: d, isRecent: false });
-    }
-  });
-
-  return result.slice(0, 5);
-};
 
 // Generate follow-up suggestions for completed topics
 const getFollowUpSuggestions = (topic) => {
@@ -272,8 +241,6 @@ function App() {
     setErrorMessage('');
   };
 
-  // Recommendations derived dynamically from recent searches
-  const recommendationList = getRecommendationsFromHistory(history);
   const followUpList = results ? getFollowUpSuggestions(topic) : [];
 
   // Filtered History Items
@@ -283,7 +250,6 @@ function App() {
 
   return (
     <div className="app-container" style={{ display: 'flex', height: '100vh', width: '100vw', background: 'var(--bg-color)', color: 'var(--text-primary)' }}>
-      <div className="dia-aura-bg" />
       <div className="grid-bg" />
 
       {/* ── Functional Sidebar ── */}
@@ -585,7 +551,7 @@ function App() {
                         </div>
 
                         {isActive ? (
-                          <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: agent.color, boxShadow: `0 0 8px ${agent.color}` }} className="pulse-star" />
+                          <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: agent.color }} className="pulse-star" />
                         ) : (
                           <ChevronRight size={14} color="var(--text-muted)" style={{ opacity: 0.6 }} />
                         )}
@@ -687,11 +653,11 @@ function App() {
         }}>
           {isSidebarOpen ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 8px #4ade80' }} />
+              <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#4ade80' }} />
               <span style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: 500 }}>System Active</span>
             </div>
           ) : (
-            <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 8px #4ade80' }} title="System Active" />
+            <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#4ade80' }} title="System Active" />
           )}
         </div>
       </motion.aside>
@@ -885,55 +851,22 @@ function App() {
                 </div>
 
               ) : (
-                /* Dia Hero Display Screen (Matching Screenshot) */
-                <div key="hero" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingTop: '80px', width: '100%' }}>
-                  <div style={{ marginBottom: '20px' }}>
-                    <DiaResearchLogo size={34} />
+                /* Dia Hero Display Screen */
+                <div key="hero" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingTop: '110px', width: '100%' }}>
+                  <div style={{ marginBottom: '24px' }}>
+                    <DiaResearchLogo size={38} />
                   </div>
 
                   <h1 style={{ 
-                    fontSize: '48px', 
+                    fontSize: '46px', 
                     fontWeight: 450, 
                     color: 'var(--text-primary)', 
-                    letterSpacing: '-1.2px',
+                    letterSpacing: '-1px',
                     textAlign: 'center',
-                    marginBottom: '28px',
                     fontFamily: 'var(--font-sans)'
                   }}>
-                    Chat with your tabs & topics
+                    Start Your Research
                   </h1>
-
-                  {/* Dia Early Access / Action Pill */}
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid var(--border-color)',
-                    borderRadius: '24px',
-                    padding: '4px 4px 4px 16px',
-                    gap: '12px',
-                    marginBottom: '16px'
-                  }}>
-                    <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                      Autonomous Research Assistant
-                    </span>
-                    <button
-                      onClick={() => handleRun("Latest AI agent frameworks comparison 2026")}
-                      style={{
-                        background: '#ffffff',
-                        color: '#1c1c1e',
-                        border: 'none',
-                        borderRadius: '18px',
-                        padding: '8px 16px',
-                        fontSize: '12px',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                        transition: 'transform 0.15s ease'
-                      }}
-                    >
-                      Run Sample Query
-                    </button>
-                  </div>
                 </div>
               )}
             </AnimatePresence>
@@ -941,7 +874,7 @@ function App() {
           </div>
         </div>
 
-        {/* ── Dia Floating Input Box Footer ── */}
+        {/* ── Floating Input Box Footer (Theme Matched) ── */}
         <div style={{ 
           padding: '16px 32px 28px 32px',
           display: 'flex',
@@ -951,55 +884,15 @@ function App() {
           zIndex: 20
         }}>
           
-          {/* Dynamic Recommendations derived from Recent Searches */}
-          {status === 'idle' && !results && (
-            <motion.div 
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '8px',
-                maxWidth: '760px',
-                width: '100%',
-                marginBottom: '8px'
-              }}
-            >
-              <div style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '8px',
-                justifyContent: 'center',
-                width: '100%'
-              }}>
-                {recommendationList.map((rec, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleRun(rec.text)}
-                    className={`research-chip ${rec.isRecent ? 'recent-rec' : ''}`}
-                    title={rec.isRecent ? 'From recent search history' : 'Suggested recommendation'}
-                  >
-                    {rec.isRecent ? (
-                      <Clock size={12} color="var(--accent-terracotta)" />
-                    ) : (
-                      <Sparkles size={12} color="var(--accent-amber)" />
-                    )}
-                    <span>{rec.text}</span>
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* Dia Signature Floating Search Box Card */}
+          {/* Floating Search Box Card (Dark Theme Matched) */}
           <div style={{ maxWidth: '760px', width: '100%', position: 'relative' }}>
             <div style={{
-              background: '#ffffff',
+              background: '#262422',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
               borderRadius: '24px',
               boxShadow: isFocused 
-                ? '0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(218, 119, 86, 0.5)' 
-                : '0 16px 40px -10px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1)',
+                ? '0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(218, 119, 86, 0.4)' 
+                : '0 16px 40px rgba(0, 0, 0, 0.35)',
               padding: '16px 20px 14px 20px',
               display: 'flex',
               flexDirection: 'column',
@@ -1008,7 +901,7 @@ function App() {
             }}>
               {/* Top Row: Search Icon + Input Textarea */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <Search size={18} color="#8e8e93" style={{ flexShrink: 0 }} />
+                <Search size={18} color="var(--accent-terracotta)" style={{ flexShrink: 0 }} />
                 <textarea
                   rows={1}
                   placeholder="Hey ResearchOS..."
@@ -1028,7 +921,7 @@ function App() {
                     background: 'transparent',
                     border: 'none',
                     outline: 'none',
-                    color: '#1c1c1e',
+                    color: '#ece6dd',
                     fontSize: '16px',
                     fontFamily: 'inherit',
                     fontWeight: 450,
@@ -1043,25 +936,25 @@ function App() {
                   <X 
                     size={16} 
                     onClick={() => setTopic('')}
-                    style={{ color: '#8e8e93', cursor: 'pointer', flexShrink: 0 }} 
+                    style={{ color: 'var(--text-muted)', cursor: 'pointer', flexShrink: 0 }} 
                   />
                 )}
               </div>
 
-              {/* Bottom Row: + Add tabs or files (Left) & Black Circle Arrow Button (Right) */}
+              {/* Bottom Row: + Add tabs or files (Left) & Terracotta Circle Arrow Button (Right) */}
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                paddingTop: '6px',
-                borderTop: '1px solid rgba(0, 0, 0, 0.05)'
+                paddingTop: '8px',
+                borderTop: '1px solid rgba(255, 255, 255, 0.07)'
               }}>
                 {/* Left "+ Add tabs or files" button */}
                 <button 
                   style={{ 
                     background: 'none', 
                     border: 'none', 
-                    color: '#8e8e93', 
+                    color: 'var(--text-secondary)', 
                     fontSize: '13px',
                     fontWeight: 450,
                     cursor: 'pointer',
@@ -1075,11 +968,11 @@ function App() {
                   className="dia-add-btn"
                   title="Add tabs or files context"
                 >
-                  <Plus size={15} color="#8e8e93" />
+                  <Plus size={15} color="var(--text-secondary)" />
                   <span>Add tabs or files</span>
                 </button>
 
-                {/* Right Black Circle Action Button */}
+                {/* Right Action Button (Terracotta Orange Circle) */}
                 <button
                   onClick={() => handleRun()}
                   disabled={status === 'running' || !topic.trim()}
@@ -1088,16 +981,16 @@ function App() {
                     height: '36px',
                     borderRadius: '50%',
                     border: 'none',
-                    background: status === 'running' ? '#8e8e93' : '#000000',
+                    background: status === 'running' ? 'var(--text-muted)' : 'var(--accent-terracotta)',
                     color: '#ffffff',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: status === 'running' || !topic.trim() ? 'not-allowed' : 'pointer',
-                    opacity: topic.trim() && status !== 'running' ? 1 : 0.85,
+                    opacity: topic.trim() && status !== 'running' ? 1 : 0.7,
                     transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
                     transform: topic.trim() && status !== 'running' ? 'scale(1)' : 'scale(0.95)',
-                    boxShadow: topic.trim() && status !== 'running' ? '0 4px 14px rgba(0,0,0,0.3)' : 'none'
+                    boxShadow: topic.trim() && status !== 'running' ? '0 4px 14px rgba(218, 119, 86, 0.35)' : 'none'
                   }}
                   title="Execute Research"
                 >
@@ -1117,7 +1010,7 @@ function App() {
         </div>
       </main>
 
-      {/* ── Interactive Agent Details & Architecture Modal (Blurry Minimalist Design) ── */}
+      {/* ── Interactive Agent Details & Architecture Modal ── */}
       <AnimatePresence>
         {selectedAgentDetails && (
           <motion.div
@@ -1127,7 +1020,7 @@ function App() {
             style={{
               position: 'fixed',
               inset: 0,
-              background: 'rgba(0, 0, 0, 0.45)',
+              background: 'rgba(0, 0, 0, 0.6)',
               backdropFilter: 'blur(20px) saturate(160%)',
               WebkitBackdropFilter: 'blur(20px) saturate(160%)',
               zIndex: 100,
@@ -1145,7 +1038,7 @@ function App() {
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
               style={{
-                background: 'rgba(28, 26, 24, 0.72)',
+                background: 'rgba(28, 26, 24, 0.88)',
                 backdropFilter: 'blur(30px) saturate(180%)',
                 WebkitBackdropFilter: 'blur(30px) saturate(180%)',
                 border: '1px solid rgba(255, 255, 255, 0.12)',
@@ -1153,7 +1046,7 @@ function App() {
                 maxWidth: '680px',
                 width: '100%',
                 padding: '36px',
-                boxShadow: `0 32px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 40px ${selectedAgentDetails.color}15`,
+                boxShadow: '0 32px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
                 position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
@@ -1183,9 +1076,8 @@ function App() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
                 <div style={{
                   width: '52px', height: '52px', borderRadius: '16px',
-                  background: `linear-gradient(135deg, ${selectedAgentDetails.color}30, ${selectedAgentDetails.color}10)`,
+                  background: 'rgba(255, 255, 255, 0.04)',
                   border: `1px solid ${selectedAgentDetails.color}60`,
-                  boxShadow: `0 8px 24px ${selectedAgentDetails.color}20`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   backdropFilter: 'blur(10px)'
                 }}>
@@ -1233,7 +1125,6 @@ function App() {
                         style={{
                           background: isSelected ? `${a.color}25` : 'transparent',
                           border: isSelected ? `1px solid ${a.color}80` : '1px solid transparent',
-                          boxShadow: isSelected ? `0 0 16px ${a.color}25` : 'none',
                           borderRadius: '10px',
                           padding: '6px 12px',
                           display: 'flex',
@@ -1313,9 +1204,8 @@ function App() {
                     textAlign: 'center', 
                     padding: '8px 16px', 
                     borderRadius: '10px', 
-                    background: `linear-gradient(135deg, ${selectedAgentDetails.color}25, ${selectedAgentDetails.color}10)`,
-                    border: `1px solid ${selectedAgentDetails.color}60`,
-                    boxShadow: `0 4px 16px ${selectedAgentDetails.color}20`
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    border: `1px solid ${selectedAgentDetails.color}60`
                   }}>
                     <span style={{ fontSize: '9px', color: selectedAgentDetails.color, fontWeight: 700, letterSpacing: '0.5px', display: 'block', marginBottom: '2px' }}>ACTIVE AGENT</span>
                     <span style={{ fontSize: '13px', fontWeight: 600, color: '#fff' }}>{selectedAgentDetails.name}</span>
@@ -1408,10 +1298,10 @@ function App() {
         }
 
         .dia-add-btn:hover {
-          color: #1c1c1e !important;
+          color: var(--text-primary) !important;
         }
         .dia-add-btn:hover svg {
-          stroke: #1c1c1e !important;
+          stroke: var(--text-primary) !important;
         }
 
         .research-chip {
