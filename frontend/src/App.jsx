@@ -966,9 +966,20 @@ function App() {
             </div>
           </div>
 
-          <p style={{ textAlign: 'center', fontSize: '11px', color: 'var(--text-muted)', opacity: 0.6 }}>
-            ResearchOS AI Agent Pipeline · Powered by Llama 3.3 70B & Tavily API
-          </p>
+          <div style={{ textAlign: 'center', fontSize: '11px', color: 'var(--text-muted)', opacity: 0.7, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <p>ResearchOS AI Agent Pipeline · Powered by Llama 3.3 70B & Tavily API</p>
+            
+            {/* User Contact Details Footer */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
+              <span>Created by Your Name</span>
+              <span>·</span>
+              <a href="mailto:your.email@example.com" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color='var(--accent-terracotta)'} onMouseOut={e => e.target.style.color='inherit'}>Email</a>
+              <span>·</span>
+              <a href="https://twitter.com/yourusername" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color='var(--accent-terracotta)'} onMouseOut={e => e.target.style.color='inherit'}>Twitter / X</a>
+              <span>·</span>
+              <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color='var(--accent-terracotta)'} onMouseOut={e => e.target.style.color='inherit'}>LinkedIn</a>
+            </div>
+          </div>
         </div>
       </main>
 
