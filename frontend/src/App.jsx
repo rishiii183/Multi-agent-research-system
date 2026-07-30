@@ -97,15 +97,6 @@ const DiaResearchLogo = ({ size = 26 }) => (
   </div>
 );
 
-// Generate follow-up suggestions for completed topics
-const getFollowUpSuggestions = (topic) => {
-  if (!topic) return [];
-  return [
-    `Deep dive into ${topic} key findings`,
-    `Recent updates & future outlook for ${topic}`,
-    `Comparative analysis and alternatives for ${topic}`
-  ];
-};
 
 function App() {
   const [topic, setTopic] = useState('');
@@ -241,7 +232,6 @@ function App() {
     setErrorMessage('');
   };
 
-  const followUpList = results ? getFollowUpSuggestions(topic) : [];
 
   // Filtered History Items
   const filteredHistory = history.filter(item => 
@@ -785,35 +775,6 @@ function App() {
                     </div>
                   </div>
 
-                  {/* Follow-up Recommendations Section */}
-                  {followUpList.length > 0 && (
-                    <div style={{ 
-                      background: 'rgba(255, 255, 255, 0.02)', 
-                      borderRadius: '16px', 
-                      padding: '20px 24px', 
-                      border: '1px solid var(--border-color)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '12px'
-                    }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)' }}>
-                        <Compass size={15} color="var(--accent-terracotta)" />
-                        <span>Recommended Follow-up Research</span>
-                      </div>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                        {followUpList.map((suggestionText, idx) => (
-                          <button
-                            key={idx}
-                            onClick={() => handleRun(suggestionText)}
-                            className="research-chip"
-                          >
-                            <Sparkles size={12} color="var(--accent-terracotta)" />
-                            <span>{suggestionText}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
 
                   {/* Raw Data Expanders */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '4px' }}>
@@ -1302,30 +1263,6 @@ function App() {
         }
         .dia-add-btn:hover svg {
           stroke: var(--text-primary) !important;
-        }
-
-        .research-chip {
-          background: rgba(255, 255, 255, 0.05);
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: 20px;
-          padding: 6px 14px;
-          color: var(--text-secondary);
-          font-size: 12px;
-          font-weight: 450;
-          cursor: pointer;
-          transition: all 0.15s ease;
-          display: flex;
-          align-items: center;
-          gap: 6px;
-        }
-        .research-chip:hover {
-          background: rgba(218, 119, 86, 0.14);
-          border-color: rgba(218, 119, 86, 0.35);
-          color: var(--text-primary);
-        }
-        .research-chip.recent-rec {
-          background: rgba(218, 119, 86, 0.08);
-          border-color: rgba(218, 119, 86, 0.18);
         }
 
         .report-markdown h1, .report-markdown h2, .report-markdown h3 { 
