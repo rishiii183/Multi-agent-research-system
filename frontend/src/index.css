@@ -1,15 +1,14 @@
 :root {
-  --bg-color: #21201d;
-  --sidebar-bg: #181715;
-  --panel-bg: #2b2927;
-  --card-bg: #262522;
+  --bg-color: #1f1e1c;
+  --sidebar-bg: #161514;
+  --panel-bg: #292825;
+  --card-bg: #262422;
   --border-color: rgba(255, 255, 255, 0.08);
   --border-color-light: rgba(255, 255, 255, 0.14);
   
   --accent-terracotta: #da7756;
   --accent-terracotta-hover: #e88766;
   --accent-terracotta-bg: rgba(218, 119, 86, 0.12);
-  --accent-terracotta-border: rgba(218, 119, 86, 0.3);
 
   --accent-blue: #71a8f6;
   --accent-green: #79b986;
@@ -44,7 +43,7 @@ code, pre, .mono {
   font-family: var(--font-mono);
 }
 
-.claude-serif {
+.research-serif {
   font-family: var(--font-serif);
 }
 
@@ -67,6 +66,18 @@ code, pre, .mono {
   background: rgba(218, 119, 86, 0.3);
 }
 
+/* ── Dia Ambient Pastel Aura Background ── */
+.dia-aura-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    radial-gradient(circle at 10% 90%, rgba(251, 146, 60, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(244, 114, 182, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 10%, rgba(129, 140, 248, 0.05) 0%, transparent 50%);
+}
+
 .grid-bg {
   position: fixed;
   top: 0;
@@ -77,6 +88,7 @@ code, pre, .mono {
   z-index: -1;
   pointer-events: none;
 }
+
 
 .glow-orb {
   display: none;

@@ -3,7 +3,7 @@ import {
   Search, BookOpen, PenTool, ShieldCheck, Terminal, Send, Activity, 
   ChevronRight, CheckCircle2, Loader2, Download, FileText, MessageSquare, 
   ChevronDown, ChevronUp, Sparkles, Globe, Cpu, ArrowUp, CornerDownLeft, 
-  Plus, Clock, Trash2, History, PanelLeft, X, Layers, AlertCircle, Compass, ExternalLink
+  Plus, Clock, Trash2, History, PanelLeft, X, Layers, AlertCircle, Compass, ExternalLink, ArrowRight
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
@@ -38,20 +38,18 @@ const MarkdownLinkRenderer = {
   )
 };
 
-// ResearchOS Brand Logo
-const ResearchOSLogo = ({ size = 22, color = "#da7756" }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="3" />
-    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-  </svg>
+// Dia / ResearchOS Brand Logo (Black Oval + D shape matching Dia icon)
+const DiaResearchLogo = ({ size = 26 }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 6C7.58172 6 4 9.58172 4 14C4 18.4183 7.58172 22 12 22C16.4183 22 20 18.4183 20 14C20 9.58172 16.4183 6 12 6Z" fill="#ece6dd" />
+      <path d="M18 10C18 7.79086 19.7909 6 22 6C24.2091 6 26 7.79086 26 10V22C26 24.2091 24.2091 26 22 26C19.7909 26 18 24.2091 18 22V10Z" fill="#da7756" />
+    </svg>
+    <span className="research-serif" style={{ fontSize: '24px', fontWeight: 600, letterSpacing: '-0.4px', color: '#ece6dd' }}>
+      ResearchOS
+    </span>
+  </div>
 );
-
-const getGreeting = () => {
-  const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
-};
 
 // Derive dynamic recommendations based on user's search history
 const getRecommendationsFromHistory = (historyItems) => {
@@ -228,6 +226,7 @@ function App() {
 
   return (
     <div className="app-container" style={{ display: 'flex', height: '100vh', width: '100vw', background: 'var(--bg-color)', color: 'var(--text-primary)' }}>
+      <div className="dia-aura-bg" />
       <div className="grid-bg" />
 
       {/* ── Functional Sidebar ── */}
@@ -250,15 +249,12 @@ function App() {
         {/* Sidebar Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4px', minHeight: '32px' }}>
           {isSidebarOpen ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }} onClick={handleNewResearch}>
-              <ResearchOSLogo size={20} color="var(--accent-terracotta)" />
-              <span className="research-serif" style={{ fontSize: '20px', fontWeight: 600, letterSpacing: '-0.3px', color: '#ece6dd' }}>
-                Research<span style={{ color: 'var(--accent-terracotta)' }}>OS</span>
-              </span>
+            <div style={{ cursor: 'pointer' }} onClick={handleNewResearch}>
+              <DiaResearchLogo size={22} />
             </div>
           ) : (
             <div style={{ cursor: 'pointer', paddingLeft: '4px' }} onClick={() => setIsSidebarOpen(true)}>
-              <ResearchOSLogo size={22} color="var(--accent-terracotta)" />
+              <DiaResearchLogo size={22} />
             </div>
           )}
           
@@ -278,7 +274,7 @@ function App() {
           style={{
             width: '100%',
             padding: '10px 12px',
-            borderRadius: '8px',
+            borderRadius: '10px',
             border: '1px solid rgba(255, 255, 255, 0.08)',
             background: 'var(--card-bg)',
             color: 'var(--text-primary)',
@@ -599,16 +595,16 @@ function App() {
         height: '100vh', 
         position: 'relative',
         overflow: 'hidden',
-        background: 'var(--bg-color)'
+        background: 'transparent'
       }}>
         
         {/* Top Header Bar */}
         <header style={{ 
-          height: '52px', 
+          height: '56px', 
           display: 'flex', 
           alignItems: 'center', 
           justifyContent: 'space-between', 
-          padding: '0 24px',
+          padding: '0 28px',
           borderBottom: '1px solid var(--border-color)',
           zIndex: 5
         }}>
@@ -624,7 +620,7 @@ function App() {
               </button>
             )}
             <span style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500 }}>
-              ResearchOS · Multi-Agent Autonomous Research System
+              ResearchOS · Autonomous Multi-Agent Intelligence
             </span>
           </div>
 
@@ -657,7 +653,7 @@ function App() {
                 >
                   {/* Topic Title */}
                   <div style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '16px' }}>
-                    <h1 className="research-serif" style={{ fontSize: '32px', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '6px' }}>
+                    <h1 className="research-serif" style={{ fontSize: '36px', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '6px' }}>
                       {topic}
                     </h1>
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Synthesized by ResearchOS 4-Agent Pipeline</span>
@@ -666,7 +662,7 @@ function App() {
                   {/* Main Research Report Card */}
                   <div style={{ 
                     background: 'var(--card-bg)', 
-                    borderRadius: '16px', 
+                    borderRadius: '20px', 
                     padding: '36px', 
                     border: '1px solid var(--border-color)',
                     boxShadow: '0 8px 30px rgba(0,0,0,0.3)'
@@ -676,7 +672,7 @@ function App() {
                       color: 'var(--accent-terracotta)', fontSize: '11px', fontWeight: 700, 
                       letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '24px' 
                     }}>
-                      <ResearchOSLogo size={16} color="var(--accent-terracotta)" />
+                      <Globe size={15} color="var(--accent-terracotta)" />
                       Research Report
                     </div>
                     
@@ -690,7 +686,7 @@ function App() {
                   {/* Critic Feedback Card */}
                   <div style={{ 
                     background: 'rgba(38, 37, 34, 0.6)', 
-                    borderRadius: '14px', 
+                    borderRadius: '16px', 
                     padding: '28px', 
                     border: '1px solid rgba(196, 152, 244, 0.2)'
                   }}>
@@ -713,7 +709,7 @@ function App() {
                   {followUpList.length > 0 && (
                     <div style={{ 
                       background: 'rgba(255, 255, 255, 0.02)', 
-                      borderRadius: '12px', 
+                      borderRadius: '16px', 
                       padding: '20px 24px', 
                       border: '1px solid var(--border-color)',
                       display: 'flex',
@@ -753,9 +749,9 @@ function App() {
               ) : status === 'running' ? (
                 /* Active Processing State */
                 <div key="loader" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '120px 0', gap: '24px' }}>
-                  <ResearchOSLogo size={48} color="var(--accent-terracotta)" />
+                  <DiaResearchLogo size={48} />
                   <div style={{ textAlign: 'center' }}>
-                    <p className="research-serif" style={{ fontSize: '24px', color: 'var(--text-primary)', marginBottom: '8px' }}>
+                    <p className="research-serif" style={{ fontSize: '28px', color: 'var(--text-primary)', marginBottom: '8px' }}>
                       Investigating "{topic}"
                     </p>
                     <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
@@ -775,17 +771,55 @@ function App() {
                 </div>
 
               ) : (
-                /* Idle Hero Screen */
-                <div key="hero" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingTop: '100px', width: '100%' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '24px' }}>
-                    <ResearchOSLogo size={36} color="var(--accent-terracotta)" />
-                    <h1 className="research-serif" style={{ fontSize: '40px', fontWeight: 400, color: 'var(--text-primary)', letterSpacing: '-0.5px' }}>
-                      {getGreeting()}
-                    </h1>
+                /* Dia Hero Display Screen (Matching Screenshot) */
+                <div key="hero" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingTop: '80px', width: '100%' }}>
+                  <div style={{ marginBottom: '20px' }}>
+                    <DiaResearchLogo size={34} />
                   </div>
-                  <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '32px', textAlign: 'center', maxWidth: '520px' }}>
-                    Enter any topic below to run automated web exploration, content extraction, report synthesis, and critic verification.
-                  </p>
+
+                  <h1 style={{ 
+                    fontSize: '48px', 
+                    fontWeight: 450, 
+                    color: 'var(--text-primary)', 
+                    letterSpacing: '-1.2px',
+                    textAlign: 'center',
+                    marginBottom: '28px',
+                    fontFamily: 'var(--font-sans)'
+                  }}>
+                    Chat with your tabs & topics
+                  </h1>
+
+                  {/* Dia Early Access / Action Pill */}
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px solid var(--border-color)',
+                    borderRadius: '24px',
+                    padding: '4px 4px 4px 16px',
+                    gap: '12px',
+                    marginBottom: '16px'
+                  }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                      Autonomous Research Assistant
+                    </span>
+                    <button
+                      onClick={() => handleRun("Latest AI agent frameworks comparison 2026")}
+                      style={{
+                        background: '#ffffff',
+                        color: '#1c1c1e',
+                        border: 'none',
+                        borderRadius: '18px',
+                        padding: '8px 16px',
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        transition: 'transform 0.15s ease'
+                      }}
+                    >
+                      Run Sample Query
+                    </button>
+                  </div>
                 </div>
               )}
             </AnimatePresence>
@@ -793,7 +827,7 @@ function App() {
           </div>
         </div>
 
-        {/* ── Main Input Box Footer with Dynamic History Recommendations ── */}
+        {/* ── Dia Floating Input Box Footer (Matching Screenshot) ── */}
         <div style={{ 
           padding: '16px 32px 28px 32px',
           display: 'flex',
@@ -813,25 +847,11 @@ function App() {
                 flexDirection: 'column',
                 alignItems: 'center',
                 gap: '8px',
-                maxWidth: '820px',
+                maxWidth: '760px',
                 width: '100%',
-                marginBottom: '10px'
+                marginBottom: '8px'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--text-muted)', fontWeight: 500 }}>
-                {history.length > 0 ? (
-                  <>
-                    <History size={12} color="var(--accent-terracotta)" />
-                    <span>Recommended from your recent searches</span>
-                  </>
-                ) : (
-                  <>
-                    <Sparkles size={12} color="var(--accent-terracotta)" />
-                    <span>Suggested Research Topics</span>
-                  </>
-                )}
-              </div>
-
               <div style={{
                 display: 'flex',
                 flexWrap: 'wrap',
@@ -858,26 +878,26 @@ function App() {
             </motion.div>
           )}
 
-          {/* Clean Functional Search Box */}
-          <div style={{ maxWidth: '820px', width: '100%' }}>
+          {/* Dia Signature Floating Search Box Card */}
+          <div style={{ maxWidth: '760px', width: '100%', position: 'relative' }}>
             <div style={{
-              background: '#2b2927',
-              borderRadius: '20px',
-              border: isFocused ? '1px solid rgba(218, 119, 86, 0.4)' : '1px solid rgba(255, 255, 255, 0.08)',
+              background: '#ffffff',
+              borderRadius: '24px',
               boxShadow: isFocused 
-                ? '0 12px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(218, 119, 86, 0.12)' 
-                : '0 8px 24px rgba(0, 0, 0, 0.3)',
-              padding: '16px 18px 12px 18px',
+                ? '0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(218, 119, 86, 0.5)' 
+                : '0 16px 40px -10px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1)',
+              padding: '16px 20px 14px 20px',
               display: 'flex',
               flexDirection: 'column',
-              gap: '12px',
-              transition: 'all 0.2s ease'
+              gap: '14px',
+              transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
             }}>
-              {/* Text Input Area */}
-              <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start' }}>
+              {/* Top Row: Search Icon + Input Textarea */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <Search size={18} color="#8e8e93" style={{ flexShrink: 0 }} />
                 <textarea
-                  rows={2}
-                  placeholder="Ask ResearchOS to investigate any topic..."
+                  rows={1}
+                  placeholder="Hey ResearchOS..."
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   onFocus={() => setIsFocused(true)}
@@ -894,80 +914,86 @@ function App() {
                     background: 'transparent',
                     border: 'none',
                     outline: 'none',
-                    color: '#ece6dd',
-                    fontSize: '15px',
+                    color: '#1c1c1e',
+                    fontSize: '16px',
                     fontFamily: 'inherit',
-                    fontWeight: 400,
-                    lineHeight: '1.5',
+                    fontWeight: 450,
+                    lineHeight: '1.4',
                     resize: 'none',
-                    minHeight: '44px',
-                    maxHeight: '160px',
-                    paddingRight: topic ? '30px' : '0'
+                    minHeight: '28px',
+                    maxHeight: '140px',
+                    paddingRight: topic ? '24px' : '0'
                   }}
                 />
                 {topic && status !== 'running' && (
                   <X 
                     size={16} 
                     onClick={() => setTopic('')}
-                    style={{ position: 'absolute', right: '0', top: '4px', color: 'var(--text-muted)', cursor: 'pointer' }} 
+                    style={{ color: '#8e8e93', cursor: 'pointer', flexShrink: 0 }} 
                   />
                 )}
               </div>
 
-              {/* Action Bar */}
+              {/* Bottom Row: + Add tabs or files (Left) & Black Circle Arrow Button (Right) */}
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 paddingTop: '6px',
-                borderTop: '1px solid rgba(255, 255, 255, 0.04)'
+                borderTop: '1px solid rgba(0, 0, 0, 0.05)'
               }}>
-                {/* Left Active Engine Indicators */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <div style={{
-                    display: 'flex', alignItems: 'center', gap: '5px',
-                    padding: '3px 8px', borderRadius: '6px',
-                    background: 'rgba(255, 255, 255, 0.04)', border: '1px solid var(--border-color)',
-                    fontSize: '11px', color: 'var(--text-muted)'
-                  }}>
-                    <Cpu size={12} />
-                    <span>Llama 3.3 70B Engine</span>
-                  </div>
-                </div>
+                {/* Left "+ Add tabs or files" button */}
+                <button 
+                  style={{ 
+                    background: 'none', 
+                    border: 'none', 
+                    color: '#8e8e93', 
+                    fontSize: '13px',
+                    fontWeight: 450,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '4px 6px',
+                    borderRadius: '6px',
+                    transition: 'color 0.15s ease'
+                  }}
+                  className="dia-add-btn"
+                  title="Add tabs or files context"
+                >
+                  <Plus size={15} color="#8e8e93" />
+                  <span>Add tabs or files</span>
+                </button>
 
-                {/* Right Action Button & Shortcut Hint */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--text-muted)', opacity: 0.6, display: 'flex', alignItems: 'center', gap: '3px' }}>
-                    <CornerDownLeft size={10} /> Enter to send
-                  </span>
-
-                  <button
-                    onClick={() => handleRun()}
-                    disabled={status === 'running' || !topic.trim()}
-                    style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '8px',
-                      border: 'none',
-                      background: topic.trim() && status !== 'running' ? 'var(--accent-terracotta)' : 'rgba(255, 255, 255, 0.08)',
-                      color: topic.trim() && status !== 'running' ? '#181715' : 'var(--text-muted)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: status === 'running' || !topic.trim() ? 'not-allowed' : 'pointer',
-                      transition: 'all 0.15s ease'
-                    }}
-                    title="Execute Research Query"
-                  >
-                    {status === 'running' ? (
-                      <Loader2 className="spin" size={16} color="var(--accent-terracotta)" />
-                    ) : (
-                      <ArrowUp size={18} strokeWidth={2.5} />
-                    )}
-                  </button>
-                </div>
+                {/* Right Black Circle Action Button (Matching Screenshot) */}
+                <button
+                  onClick={() => handleRun()}
+                  disabled={status === 'running' || !topic.trim()}
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '50%',
+                    border: 'none',
+                    background: status === 'running' ? '#8e8e93' : '#000000',
+                    color: '#ffffff',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: status === 'running' || !topic.trim() ? 'not-allowed' : 'pointer',
+                    opacity: topic.trim() && status !== 'running' ? 1 : 0.85,
+                    transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                    transform: topic.trim() && status !== 'running' ? 'scale(1)' : 'scale(0.95)',
+                    boxShadow: topic.trim() && status !== 'running' ? '0 4px 14px rgba(0,0,0,0.3)' : 'none'
+                  }}
+                  title="Execute Research"
+                >
+                  {status === 'running' ? (
+                    <Loader2 className="spin" size={16} color="#ffffff" />
+                  ) : (
+                    <ArrowUp size={18} strokeWidth={2.8} />
+                  )}
+                </button>
               </div>
-
             </div>
           </div>
 
@@ -1031,9 +1057,16 @@ function App() {
           color: var(--text-primary) !important;
         }
 
+        .dia-add-btn:hover {
+          color: #1c1c1e !important;
+        }
+        .dia-add-btn:hover svg {
+          stroke: #1c1c1e !important;
+        }
+
         .research-chip {
-          background: rgba(255, 255, 255, 0.04);
-          border: 1px solid rgba(255, 255, 255, 0.06);
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.08);
           border-radius: 20px;
           padding: 6px 14px;
           color: var(--text-secondary);
@@ -1046,13 +1079,13 @@ function App() {
           gap: 6px;
         }
         .research-chip:hover {
-          background: rgba(218, 119, 86, 0.12);
-          border-color: rgba(218, 119, 86, 0.3);
+          background: rgba(218, 119, 86, 0.14);
+          border-color: rgba(218, 119, 86, 0.35);
           color: var(--text-primary);
         }
         .research-chip.recent-rec {
-          background: rgba(218, 119, 86, 0.06);
-          border-color: rgba(218, 119, 86, 0.15);
+          background: rgba(218, 119, 86, 0.08);
+          border-color: rgba(218, 119, 86, 0.18);
         }
 
         .report-markdown h1, .report-markdown h2, .report-markdown h3 { 
