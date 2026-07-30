@@ -1117,7 +1117,7 @@ function App() {
         </div>
       </main>
 
-      {/* ── Interactive Agent Details & Architecture Modal ── */}
+      {/* ── Interactive Agent Details & Architecture Modal (Blurry Minimalist Design) ── */}
       <AnimatePresence>
         {selectedAgentDetails && (
           <motion.div
@@ -1127,8 +1127,9 @@ function App() {
             style={{
               position: 'fixed',
               inset: 0,
-              background: 'rgba(0, 0, 0, 0.75)',
-              backdropFilter: 'blur(10px)',
+              background: 'rgba(0, 0, 0, 0.45)',
+              backdropFilter: 'blur(20px) saturate(160%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(160%)',
               zIndex: 100,
               display: 'flex',
               alignItems: 'center',
@@ -1138,77 +1139,90 @@ function App() {
             onClick={() => setSelectedAgentDetails(null)}
           >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 10 }}
+              initial={{ scale: 0.94, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 10 }}
-              transition={{ duration: 0.2 }}
+              exit={{ scale: 0.94, opacity: 0, y: 15 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
               style={{
-                background: '#262422',
-                border: `1px solid ${selectedAgentDetails.color}50`,
-                borderRadius: '20px',
+                background: 'rgba(28, 26, 24, 0.72)',
+                backdropFilter: 'blur(30px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(30px) saturate(180%)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                borderRadius: '24px',
                 maxWidth: '680px',
                 width: '100%',
-                padding: '32px',
-                boxShadow: `0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px ${selectedAgentDetails.color}20`,
+                padding: '36px',
+                boxShadow: `0 32px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 40px ${selectedAgentDetails.color}15`,
                 position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '24px'
               }}
             >
-              {/* Close Button */}
+              {/* Frosted Glass Close Button */}
               <button
                 onClick={() => setSelectedAgentDetails(null)}
                 style={{
-                  position: 'absolute', right: '20px', top: '20px',
-                  background: 'none', border: 'none', color: 'var(--text-muted)',
-                  cursor: 'pointer', padding: '6px', borderRadius: '50%'
+                  position: 'absolute', right: '22px', top: '22px',
+                  background: 'rgba(255, 255, 255, 0.06)', 
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  color: 'var(--text-secondary)',
+                  cursor: 'pointer', padding: '8px', borderRadius: '50%',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  backdropFilter: 'blur(10px)',
+                  transition: 'all 0.15s ease'
                 }}
                 className="icon-hover"
+                title="Close modal"
               >
-                <X size={18} />
+                <X size={16} />
               </button>
 
               {/* Modal Header */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
                 <div style={{
-                  width: '48px', height: '48px', borderRadius: '12px',
-                  background: `${selectedAgentDetails.color}25`,
-                  border: `1px solid ${selectedAgentDetails.color}50`,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center'
+                  width: '52px', height: '52px', borderRadius: '16px',
+                  background: `linear-gradient(135deg, ${selectedAgentDetails.color}30, ${selectedAgentDetails.color}10)`,
+                  border: `1px solid ${selectedAgentDetails.color}60`,
+                  boxShadow: `0 8px 24px ${selectedAgentDetails.color}20`,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  backdropFilter: 'blur(10px)'
                 }}>
-                  <selectedAgentDetails.icon size={24} color={selectedAgentDetails.color} />
+                  <selectedAgentDetails.icon size={26} color={selectedAgentDetails.color} />
                 </div>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <h2 style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)' }}>
+                    <h2 style={{ fontSize: '22px', fontWeight: 500, color: 'var(--text-primary)', fontFamily: 'var(--font-sans)', letterSpacing: '-0.3px' }}>
                       {selectedAgentDetails.name}
                     </h2>
                     <span style={{ 
                       fontSize: '10px', fontWeight: 700, 
                       background: `${selectedAgentDetails.color}20`, 
                       color: selectedAgentDetails.color,
-                      padding: '2px 8px', borderRadius: '6px'
+                      border: `1px solid ${selectedAgentDetails.color}40`,
+                      padding: '3px 9px', borderRadius: '12px',
+                      letterSpacing: '0.5px'
                     }}>
                       STEP {selectedAgentDetails.stepNumber} OF 4
                     </span>
                   </div>
-                  <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '3px' }}>
                     {selectedAgentDetails.desc}
                   </p>
                 </div>
               </div>
 
-              {/* Interactive Pipeline Navigation Bar inside Modal */}
+              {/* Blurry Interactive Pipeline Navigation Bar */}
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                background: 'rgba(0, 0, 0, 0.3)',
-                padding: '10px 14px',
-                borderRadius: '12px',
-                border: '1px solid var(--border-color)'
+                background: 'rgba(0, 0, 0, 0.25)',
+                backdropFilter: 'blur(12px)',
+                padding: '8px 12px',
+                borderRadius: '16px',
+                border: '1px solid rgba(255, 255, 255, 0.08)'
               }}>
                 {AGENTS.map((a, index) => {
                   const isSelected = selectedAgentDetails.id === a.id;
@@ -1218,32 +1232,39 @@ function App() {
                         onClick={() => setSelectedAgentDetails(a)}
                         style={{
                           background: isSelected ? `${a.color}25` : 'transparent',
-                          border: isSelected ? `1px solid ${a.color}` : '1px solid transparent',
-                          borderRadius: '8px',
-                          padding: '6px 10px',
+                          border: isSelected ? `1px solid ${a.color}80` : '1px solid transparent',
+                          boxShadow: isSelected ? `0 0 16px ${a.color}25` : 'none',
+                          borderRadius: '10px',
+                          padding: '6px 12px',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '6px',
                           cursor: 'pointer',
                           color: isSelected ? 'var(--text-primary)' : 'var(--text-muted)',
-                          fontSize: '11px',
+                          fontSize: '12px',
                           fontWeight: isSelected ? 600 : 400,
-                          transition: 'all 0.15s ease'
+                          transition: 'all 0.2s ease'
                         }}
                       >
                         <a.icon size={13} color={a.color} />
                         <span>{a.name.split(' ')[0]}</span>
                       </button>
                       {index < AGENTS.length - 1 && (
-                        <ArrowRight size={12} color="var(--text-muted)" style={{ opacity: 0.4 }} />
+                        <ArrowRight size={12} color="var(--text-muted)" style={{ opacity: 0.3 }} />
                       )}
                     </React.Fragment>
                   );
                 })}
               </div>
 
-              {/* What Does It Do? */}
-              <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '16px 20px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+              {/* What Does It Do? Glass Card */}
+              <div style={{ 
+                background: 'rgba(255, 255, 255, 0.03)', 
+                backdropFilter: 'blur(14px)',
+                padding: '20px 22px', 
+                borderRadius: '16px', 
+                border: '1px solid rgba(255, 255, 255, 0.07)' 
+              }}>
                 <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Info size={15} color={selectedAgentDetails.color} />
                   What Does It Do?
@@ -1253,63 +1274,71 @@ function App() {
                 </p>
               </div>
 
-              {/* How It Connects With Other Agents */}
-              <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '16px 20px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              {/* How It Connects With Other Agents Glass Card */}
+              <div style={{ 
+                background: 'rgba(255, 255, 255, 0.03)', 
+                backdropFilter: 'blur(14px)',
+                padding: '20px 22px', 
+                borderRadius: '16px', 
+                border: '1px solid rgba(255, 255, 255, 0.07)' 
+              }}>
+                <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Network size={15} color={selectedAgentDetails.color} />
                   How It Connects With Other Agents
                 </h4>
                 
-                <p style={{ fontSize: '13px', lineHeight: 1.6, color: 'var(--text-secondary)', marginBottom: '14px' }}>
+                <p style={{ fontSize: '13px', lineHeight: 1.6, color: 'var(--text-secondary)', marginBottom: '16px' }}>
                   {selectedAgentDetails.howItConnects}
                 </p>
 
-                {/* Upstream ➔ Current Agent ➔ Downstream Chain */}
+                {/* Upstream ➔ Active Agent ➔ Downstream Chain */}
                 <div style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  background: 'rgba(0, 0, 0, 0.3)',
-                  padding: '12px 16px',
-                  borderRadius: '10px',
+                  background: 'rgba(0, 0, 0, 0.25)',
+                  backdropFilter: 'blur(10px)',
+                  padding: '14px 18px',
+                  borderRadius: '14px',
                   border: '1px solid rgba(255, 255, 255, 0.06)'
                 }}>
                   <div style={{ textAlign: 'center' }}>
-                    <span style={{ fontSize: '10px', color: 'var(--text-muted)', display: 'block', marginBottom: '2px' }}>UPSTREAM DATA</span>
-                    <span style={{ fontSize: '12px', fontWeight: 600, color: '#ece6dd' }}>{selectedAgentDetails.upstream}</span>
+                    <span style={{ fontSize: '9px', color: 'var(--text-muted)', letterSpacing: '0.5px', fontWeight: 600, display: 'block', marginBottom: '4px' }}>UPSTREAM DATA</span>
+                    <span style={{ fontSize: '12px', fontWeight: 500, color: '#ece6dd' }}>{selectedAgentDetails.upstream}</span>
                   </div>
 
-                  <ArrowRight size={16} color={selectedAgentDetails.color} />
+                  <ArrowRight size={16} color={selectedAgentDetails.color} style={{ opacity: 0.8 }} />
 
                   <div style={{ 
                     textAlign: 'center', 
-                    padding: '6px 12px', 
-                    borderRadius: '8px', 
-                    background: `${selectedAgentDetails.color}20`,
-                    border: `1px solid ${selectedAgentDetails.color}60`
+                    padding: '8px 16px', 
+                    borderRadius: '10px', 
+                    background: `linear-gradient(135deg, ${selectedAgentDetails.color}25, ${selectedAgentDetails.color}10)`,
+                    border: `1px solid ${selectedAgentDetails.color}60`,
+                    boxShadow: `0 4px 16px ${selectedAgentDetails.color}20`
                   }}>
-                    <span style={{ fontSize: '10px', color: selectedAgentDetails.color, fontWeight: 700, display: 'block', marginBottom: '2px' }}>ACTIVE AGENT</span>
-                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#fff' }}>{selectedAgentDetails.name}</span>
+                    <span style={{ fontSize: '9px', color: selectedAgentDetails.color, fontWeight: 700, letterSpacing: '0.5px', display: 'block', marginBottom: '2px' }}>ACTIVE AGENT</span>
+                    <span style={{ fontSize: '13px', fontWeight: 600, color: '#fff' }}>{selectedAgentDetails.name}</span>
                   </div>
 
-                  <ArrowRight size={16} color={selectedAgentDetails.color} />
+                  <ArrowRight size={16} color={selectedAgentDetails.color} style={{ opacity: 0.8 }} />
 
                   <div style={{ textAlign: 'center' }}>
-                    <span style={{ fontSize: '10px', color: 'var(--text-muted)', display: 'block', marginBottom: '2px' }}>DOWNSTREAM RECEIVER</span>
-                    <span style={{ fontSize: '12px', fontWeight: 600, color: '#ece6dd' }}>{selectedAgentDetails.downstream}</span>
+                    <span style={{ fontSize: '9px', color: 'var(--text-muted)', letterSpacing: '0.5px', fontWeight: 600, display: 'block', marginBottom: '4px' }}>DOWNSTREAM RECEIVER</span>
+                    <span style={{ fontSize: '12px', fontWeight: 500, color: '#ece6dd' }}>{selectedAgentDetails.downstream}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Data Payload Details */}
+              {/* Data Payload Details Glass Cards */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                <div style={{ background: 'rgba(0,0,0,0.2)', padding: '12px 14px', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
-                  <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600, display: 'block', marginBottom: '4px' }}>INPUT DATA FORMAT</span>
+                <div style={{ background: 'rgba(255, 255, 255, 0.025)', backdropFilter: 'blur(10px)', padding: '14px 16px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                  <span style={{ fontSize: '9px', color: 'var(--text-muted)', fontWeight: 700, letterSpacing: '0.5px', display: 'block', marginBottom: '4px' }}>INPUT DATA FORMAT</span>
                   <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{selectedAgentDetails.inputData}</span>
                 </div>
 
-                <div style={{ background: 'rgba(0,0,0,0.2)', padding: '12px 14px', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
-                  <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600, display: 'block', marginBottom: '4px' }}>OUTPUT PAYLOAD</span>
+                <div style={{ background: 'rgba(255, 255, 255, 0.025)', backdropFilter: 'blur(10px)', padding: '14px 16px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                  <span style={{ fontSize: '9px', color: 'var(--text-muted)', fontWeight: 700, letterSpacing: '0.5px', display: 'block', marginBottom: '4px' }}>OUTPUT PAYLOAD</span>
                   <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{selectedAgentDetails.outputData}</span>
                 </div>
               </div>
