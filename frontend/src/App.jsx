@@ -3,17 +3,70 @@ import {
   Search, BookOpen, PenTool, ShieldCheck, Terminal, Send, Activity, 
   ChevronRight, CheckCircle2, Loader2, Download, FileText, MessageSquare, 
   ChevronDown, ChevronUp, Sparkles, Globe, Cpu, ArrowUp, CornerDownLeft, 
-  Plus, Clock, Trash2, History, PanelLeft, X, Layers, AlertCircle, Compass, ExternalLink, ArrowRight
+  Plus, Clock, Trash2, History, PanelLeft, X, Layers, AlertCircle, Compass, 
+  ExternalLink, ArrowRight, Info, Network, GitCommit, Layers3
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 const AGENTS = [
-  { id: 'search', name: 'Search Agent', icon: Search, color: '#da7756', desc: 'Web Exploration & Discovery' },
-  { id: 'reader', name: 'Reader Agent', icon: BookOpen, color: '#e5a95d', desc: 'Content Extraction & Scrape' },
-  { id: 'writer', name: 'Writer Chain', icon: PenTool, color: '#c498f4', desc: 'Report Synthesis & Formatting' },
-  { id: 'critic', name: 'Critic Chain', icon: ShieldCheck, color: '#79b986', desc: 'Quality Verification & Audit' },
+  { 
+    id: 'search', 
+    name: 'Search Agent', 
+    icon: Search, 
+    color: '#da7756', 
+    desc: 'Web Exploration & Discovery',
+    stepNumber: 1,
+    whatItDoes: 'Explores live web search engines using Tavily API to discover authoritative news, technical papers, and articles matching your research query.',
+    howItConnects: 'Triggered first by your query. It gathers relevant web links & metadata payloads and routes them directly to the Reader Agent for extraction.',
+    inputData: 'User research query string',
+    outputData: 'Target web URLs & raw search result snippets',
+    upstream: 'User Directive',
+    downstream: 'Reader Agent'
+  },
+  { 
+    id: 'reader', 
+    name: 'Reader Agent', 
+    icon: BookOpen, 
+    color: '#e5a95d', 
+    desc: 'Content Extraction & Scrape',
+    stepNumber: 2,
+    whatItDoes: 'Visits target URLs provided by Search Agent, extracts full-text HTML content, strips out ads/navigation noise, and parses text into clean structured data blocks.',
+    howItConnects: 'Receives web links from Search Agent. Once content is scraped & parsed, it passes structured knowledge blocks to the Writer Chain.',
+    inputData: 'Target URLs from Search Agent',
+    outputData: 'Full-text parsed article content & knowledge blocks',
+    upstream: 'Search Agent',
+    downstream: 'Writer Chain'
+  },
+  { 
+    id: 'writer', 
+    name: 'Writer Chain', 
+    icon: PenTool, 
+    color: '#c498f4', 
+    desc: 'Report Synthesis & Formatting',
+    stepNumber: 3,
+    whatItDoes: 'Processes scraped knowledge blocks using Llama 3.3 70B LLM engine to synthesize a structured executive report with headings, key insights, and clear markdown.',
+    howItConnects: 'Consumes raw content blocks from Reader Agent. Synthesizes a draft report and hands it off to the Critic Chain for quality verification.',
+    inputData: 'Scraped text blocks & research topic',
+    outputData: 'Draft structured markdown research report',
+    upstream: 'Reader Agent',
+    downstream: 'Critic Chain'
+  },
+  { 
+    id: 'critic', 
+    name: 'Critic Chain', 
+    icon: ShieldCheck, 
+    color: '#79b986', 
+    desc: 'Quality Verification & Audit',
+    stepNumber: 4,
+    whatItDoes: 'Audits the synthesized report against raw web data, verifying factuality, logical coherence, missing angles, and overall quality standards.',
+    howItConnects: 'Receives the draft report from Writer Chain. Performs quality assurance, attaches critic feedback, and finalizes output for the user.',
+    inputData: 'Draft report + original web source data',
+    outputData: 'Verified final report + Critic audit notes',
+    upstream: 'Writer Chain',
+    downstream: 'Final Output Canvas'
+  },
 ];
 
 const DEFAULT_PROMPTS = [
@@ -38,7 +91,7 @@ const MarkdownLinkRenderer = {
   )
 };
 
-// Dia / ResearchOS Brand Logo (Black Oval + D shape matching Dia icon)
+// Dia / ResearchOS Brand Logo
 const DiaResearchLogo = ({ size = 26 }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
     <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -100,6 +153,10 @@ function App() {
   const [activeSidebarTab, setActiveSidebarTab] = useState('history'); // 'history', 'agents', 'logs'
   const [historySearchQuery, setHistorySearchQuery] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+
+  // Agent Details Modal State
+  const [selectedAgentDetails, setSelectedAgentDetails] = useState(null);
+  const [expandedAgentId, setExpandedAgentId] = useState(null);
 
   // LocalStorage Search History
   const [history, setHistory] = useState(() => {
@@ -476,37 +533,89 @@ function App() {
                 )}
               </div>
             ) : activeSidebarTab === 'agents' ? (
-              /* Agents Pipeline Tab */
+              /* Interactive Agents Tab (Tap agent for details & connections) */
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)', padding: '0 4px 4px 4px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span>Tap any agent for architecture & connections</span>
+                  <Info size={12} color="var(--accent-terracotta)" />
+                </div>
+
                 {AGENTS.map((agent) => {
                   const isActive = currentStep === agent.id;
                   const isDone = results && status === 'complete';
+                  const isExpanded = expandedAgentId === agent.id;
+
                   return (
-                    <div key={agent.id} style={{
-                      padding: '10px 12px',
-                      borderRadius: '8px',
-                      background: isActive ? `${agent.color}15` : 'rgba(255, 255, 255, 0.02)',
-                      border: '1px solid',
-                      borderColor: isActive ? agent.color : isDone ? `${agent.color}40` : 'var(--border-color)',
-                      transition: 'all 0.2s ease',
-                      position: 'relative'
-                    }}>
+                    <div 
+                      key={agent.id} 
+                      onClick={() => {
+                        setSelectedAgentDetails(agent);
+                        setExpandedAgentId(isExpanded ? null : agent.id);
+                      }}
+                      style={{
+                        padding: '12px',
+                        borderRadius: '10px',
+                        background: isActive ? `${agent.color}18` : isExpanded ? 'rgba(255,255,255,0.04)' : 'rgba(255, 255, 255, 0.02)',
+                        border: '1px solid',
+                        borderColor: isActive ? agent.color : isExpanded ? `${agent.color}80` : isDone ? `${agent.color}40` : 'var(--border-color)',
+                        cursor: 'pointer',
+                        transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                        position: 'relative'
+                      }}
+                      className="agent-card-interactive"
+                    >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <div style={{ 
-                          width: '28px', height: '28px', borderRadius: '6px', 
-                          background: `${agent.color}20`,
-                          display: 'flex', alignItems: 'center', justifyContent: 'center'
+                          width: '32px', height: '32px', borderRadius: '8px', 
+                          background: `${agent.color}25`,
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          flexShrink: 0
                         }}>
-                          <agent.icon size={15} color={agent.color} />
+                          <agent.icon size={16} color={agent.color} />
                         </div>
+
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary)' }}>{agent.name}</div>
-                          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{isActive ? 'Processing...' : agent.desc}</div>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                            <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary)' }}>{agent.name}</span>
+                            <span style={{ fontSize: '9px', fontWeight: 700, color: agent.color, background: `${agent.color}15`, padding: '1px 5px', borderRadius: '4px' }}>
+                              STEP {agent.stepNumber}
+                            </span>
+                          </div>
+                          <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>{isActive ? 'Processing...' : agent.desc}</div>
                         </div>
-                        {isActive && (
+
+                        {isActive ? (
                           <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: agent.color, boxShadow: `0 0 8px ${agent.color}` }} className="pulse-star" />
+                        ) : (
+                          <ChevronRight size={14} color="var(--text-muted)" style={{ opacity: 0.6 }} />
                         )}
                       </div>
+
+                      {/* Expandable Quick Connection Preview */}
+                      {isExpanded && (
+                        <motion.div 
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          style={{ marginTop: '10px', paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.06)', fontSize: '11px', color: 'var(--text-secondary)' }}
+                        >
+                          <p style={{ lineHeight: '1.4', marginBottom: '8px' }}>{agent.whatItDoes}</p>
+                          
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '10px', color: 'var(--text-muted)', background: 'rgba(0,0,0,0.2)', padding: '6px 8px', borderRadius: '6px' }}>
+                            <span style={{ color: 'var(--text-secondary)' }}>{agent.upstream}</span>
+                            <ArrowRight size={10} color={agent.color} />
+                            <span style={{ fontWeight: 600, color: agent.color }}>{agent.name}</span>
+                            <ArrowRight size={10} color={agent.color} />
+                            <span style={{ color: 'var(--text-secondary)' }}>{agent.downstream}</span>
+                          </div>
+
+                          <div style={{ marginTop: '8px', display: 'flex', justifyContent: 'flex-end' }}>
+                            <span style={{ fontSize: '10px', color: 'var(--accent-terracotta)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              View full details <ExternalLink size={10} />
+                            </span>
+                          </div>
+                        </motion.div>
+                      )}
                     </div>
                   );
                 })}
@@ -625,15 +734,20 @@ function App() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ 
-              display: 'flex', alignItems: 'center', gap: '6px',
-              padding: '4px 10px', borderRadius: '12px',
-              background: 'rgba(218, 119, 86, 0.1)', border: '1px solid rgba(218, 119, 86, 0.25)',
-              fontSize: '11px', color: 'var(--accent-terracotta)', fontWeight: 600
-            }}>
-              <Globe size={12} />
-              <span>Web Search + Scraper Active</span>
-            </div>
+            <button
+              onClick={() => setSelectedAgentDetails(AGENTS[0])}
+              style={{
+                display: 'flex', alignItems: 'center', gap: '6px',
+                padding: '4px 10px', borderRadius: '12px',
+                background: 'rgba(218, 119, 86, 0.1)', border: '1px solid rgba(218, 119, 86, 0.25)',
+                fontSize: '11px', color: 'var(--accent-terracotta)', fontWeight: 600,
+                cursor: 'pointer'
+              }}
+              className="icon-hover"
+            >
+              <Network size={13} />
+              <span>4-Agent Architecture</span>
+            </button>
           </div>
         </header>
 
@@ -827,7 +941,7 @@ function App() {
           </div>
         </div>
 
-        {/* ── Dia Floating Input Box Footer (Matching Screenshot) ── */}
+        {/* ── Dia Floating Input Box Footer ── */}
         <div style={{ 
           padding: '16px 32px 28px 32px',
           display: 'flex',
@@ -965,7 +1079,7 @@ function App() {
                   <span>Add tabs or files</span>
                 </button>
 
-                {/* Right Black Circle Action Button (Matching Screenshot) */}
+                {/* Right Black Circle Action Button */}
                 <button
                   onClick={() => handleRun()}
                   disabled={status === 'running' || !topic.trim()}
@@ -1003,6 +1117,208 @@ function App() {
         </div>
       </main>
 
+      {/* ── Interactive Agent Details & Architecture Modal ── */}
+      <AnimatePresence>
+        {selectedAgentDetails && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(0, 0, 0, 0.75)',
+              backdropFilter: 'blur(10px)',
+              zIndex: 100,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '24px'
+            }}
+            onClick={() => setSelectedAgentDetails(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0, y: 10 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 10 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                background: '#262422',
+                border: `1px solid ${selectedAgentDetails.color}50`,
+                borderRadius: '20px',
+                maxWidth: '680px',
+                width: '100%',
+                padding: '32px',
+                boxShadow: `0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px ${selectedAgentDetails.color}20`,
+                position: 'relative',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '24px'
+              }}
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedAgentDetails(null)}
+                style={{
+                  position: 'absolute', right: '20px', top: '20px',
+                  background: 'none', border: 'none', color: 'var(--text-muted)',
+                  cursor: 'pointer', padding: '6px', borderRadius: '50%'
+                }}
+                className="icon-hover"
+              >
+                <X size={18} />
+              </button>
+
+              {/* Modal Header */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                <div style={{
+                  width: '48px', height: '48px', borderRadius: '12px',
+                  background: `${selectedAgentDetails.color}25`,
+                  border: `1px solid ${selectedAgentDetails.color}50`,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center'
+                }}>
+                  <selectedAgentDetails.icon size={24} color={selectedAgentDetails.color} />
+                </div>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <h2 style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)' }}>
+                      {selectedAgentDetails.name}
+                    </h2>
+                    <span style={{ 
+                      fontSize: '10px', fontWeight: 700, 
+                      background: `${selectedAgentDetails.color}20`, 
+                      color: selectedAgentDetails.color,
+                      padding: '2px 8px', borderRadius: '6px'
+                    }}>
+                      STEP {selectedAgentDetails.stepNumber} OF 4
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                    {selectedAgentDetails.desc}
+                  </p>
+                </div>
+              </div>
+
+              {/* Interactive Pipeline Navigation Bar inside Modal */}
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                background: 'rgba(0, 0, 0, 0.3)',
+                padding: '10px 14px',
+                borderRadius: '12px',
+                border: '1px solid var(--border-color)'
+              }}>
+                {AGENTS.map((a, index) => {
+                  const isSelected = selectedAgentDetails.id === a.id;
+                  return (
+                    <React.Fragment key={a.id}>
+                      <button
+                        onClick={() => setSelectedAgentDetails(a)}
+                        style={{
+                          background: isSelected ? `${a.color}25` : 'transparent',
+                          border: isSelected ? `1px solid ${a.color}` : '1px solid transparent',
+                          borderRadius: '8px',
+                          padding: '6px 10px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          cursor: 'pointer',
+                          color: isSelected ? 'var(--text-primary)' : 'var(--text-muted)',
+                          fontSize: '11px',
+                          fontWeight: isSelected ? 600 : 400,
+                          transition: 'all 0.15s ease'
+                        }}
+                      >
+                        <a.icon size={13} color={a.color} />
+                        <span>{a.name.split(' ')[0]}</span>
+                      </button>
+                      {index < AGENTS.length - 1 && (
+                        <ArrowRight size={12} color="var(--text-muted)" style={{ opacity: 0.4 }} />
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+              </div>
+
+              {/* What Does It Do? */}
+              <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '16px 20px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+                <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Info size={15} color={selectedAgentDetails.color} />
+                  What Does It Do?
+                </h4>
+                <p style={{ fontSize: '13px', lineHeight: 1.6, color: 'var(--text-secondary)' }}>
+                  {selectedAgentDetails.whatItDoes}
+                </p>
+              </div>
+
+              {/* How It Connects With Other Agents */}
+              <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '16px 20px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+                <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Network size={15} color={selectedAgentDetails.color} />
+                  How It Connects With Other Agents
+                </h4>
+                
+                <p style={{ fontSize: '13px', lineHeight: 1.6, color: 'var(--text-secondary)', marginBottom: '14px' }}>
+                  {selectedAgentDetails.howItConnects}
+                </p>
+
+                {/* Upstream ➔ Current Agent ➔ Downstream Chain */}
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  background: 'rgba(0, 0, 0, 0.3)',
+                  padding: '12px 16px',
+                  borderRadius: '10px',
+                  border: '1px solid rgba(255, 255, 255, 0.06)'
+                }}>
+                  <div style={{ textAlign: 'center' }}>
+                    <span style={{ fontSize: '10px', color: 'var(--text-muted)', display: 'block', marginBottom: '2px' }}>UPSTREAM DATA</span>
+                    <span style={{ fontSize: '12px', fontWeight: 600, color: '#ece6dd' }}>{selectedAgentDetails.upstream}</span>
+                  </div>
+
+                  <ArrowRight size={16} color={selectedAgentDetails.color} />
+
+                  <div style={{ 
+                    textAlign: 'center', 
+                    padding: '6px 12px', 
+                    borderRadius: '8px', 
+                    background: `${selectedAgentDetails.color}20`,
+                    border: `1px solid ${selectedAgentDetails.color}60`
+                  }}>
+                    <span style={{ fontSize: '10px', color: selectedAgentDetails.color, fontWeight: 700, display: 'block', marginBottom: '2px' }}>ACTIVE AGENT</span>
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#fff' }}>{selectedAgentDetails.name}</span>
+                  </div>
+
+                  <ArrowRight size={16} color={selectedAgentDetails.color} />
+
+                  <div style={{ textAlign: 'center' }}>
+                    <span style={{ fontSize: '10px', color: 'var(--text-muted)', display: 'block', marginBottom: '2px' }}>DOWNSTREAM RECEIVER</span>
+                    <span style={{ fontSize: '12px', fontWeight: 600, color: '#ece6dd' }}>{selectedAgentDetails.downstream}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Data Payload Details */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div style={{ background: 'rgba(0,0,0,0.2)', padding: '12px 14px', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+                  <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600, display: 'block', marginBottom: '4px' }}>INPUT DATA FORMAT</span>
+                  <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{selectedAgentDetails.inputData}</span>
+                </div>
+
+                <div style={{ background: 'rgba(0,0,0,0.2)', padding: '12px 14px', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+                  <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600, display: 'block', marginBottom: '4px' }}>OUTPUT PAYLOAD</span>
+                  <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{selectedAgentDetails.outputData}</span>
+                </div>
+              </div>
+
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <style>{`
         .spin { animation: spin 1.5s linear infinite; }
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -1033,6 +1349,11 @@ function App() {
         .sidebar-recent-item.selected {
           background: rgba(218, 119, 86, 0.12);
           border: 1px solid rgba(218, 119, 86, 0.25);
+        }
+
+        .agent-card-interactive:hover {
+          background: rgba(255, 255, 255, 0.05) !important;
+          transform: translateY(-1px);
         }
 
         .delete-recent-btn {
