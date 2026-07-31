@@ -81,4 +81,148 @@ code, pre, .mono {
   display: none;
 }
 
+/* ── Mobile Responsive Overrides ── */
+@media (max-width: 768px) {
+  /* Sidebar: overlay mode on mobile */
+  .mobile-sidebar-overlay {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 280px !important;
+    min-width: 280px !important;
+    height: 100vh !important;
+    z-index: 50 !important;
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .mobile-sidebar-hidden {
+    display: none !important;
+  }
+
+  /* Backdrop when sidebar is open on mobile */
+  .mobile-sidebar-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 40;
+  }
+
+  /* Header adjustments */
+  .mobile-header {
+    padding: 0 12px !important;
+    height: 48px !important;
+    gap: 8px !important;
+  }
+
+  .mobile-header-text {
+    font-size: 11px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+  }
+
+  .mobile-arch-btn {
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+  }
+
+  .mobile-arch-btn span {
+    display: none;
+  }
+
+  /* Main content area */
+  .mobile-content {
+    padding: 16px 16px !important;
+  }
+
+  /* Hero section */
+  .mobile-hero-title {
+    font-size: 32px !important;
+  }
+
+  /* Input box */
+  .mobile-input-footer {
+    padding: 12px 12px 16px 12px !important;
+  }
+
+  .mobile-input-card {
+    border-radius: 18px !important;
+    padding: 12px 14px 10px 14px !important;
+  }
+
+  /* Report cards */
+  .mobile-report-card {
+    padding: 20px !important;
+    border-radius: 14px !important;
+  }
+
+  .mobile-report-title {
+    font-size: 24px !important;
+  }
+
+  .mobile-critic-card {
+    padding: 18px !important;
+    border-radius: 12px !important;
+  }
+
+  /* Modal */
+  .mobile-modal-content {
+    padding: 24px 18px !important;
+    border-radius: 18px !important;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: 12px;
+  }
+
+  .mobile-modal-pipeline {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    justify-content: center !important;
+  }
+
+  .mobile-modal-pipeline .pipeline-arrow-mobile {
+    display: none;
+  }
+
+  .mobile-modal-chain {
+    flex-direction: column !important;
+    gap: 8px !important;
+    align-items: stretch !important;
+    text-align: center;
+  }
+
+  .mobile-modal-chain > div {
+    text-align: center !important;
+  }
+
+  .mobile-data-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Footer text */
+  .mobile-footer-text {
+    font-size: 10px !important;
+    padding: 0 8px;
+  }
+
+  .mobile-footer-links {
+    gap: 6px !important;
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-hero-title {
+    font-size: 26px !important;
+  }
+
+  .mobile-header-text {
+    max-width: 100px;
+    font-size: 10px !important;
+  }
+}
 

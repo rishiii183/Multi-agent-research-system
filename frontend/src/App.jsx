@@ -98,6 +98,17 @@ const DiaResearchLogo = ({ size = 26 }) => (
 );
 
 
+// Mobile detection hook
+function useIsMobile(breakpoint = 768) {
+  const [isMobile, setIsMobile] = React.useState(() => window.innerWidth <= breakpoint);
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= breakpoint);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [breakpoint]);
+  return isMobile;
+}
+
 function App() {
   const [topic, setTopic] = useState('');
   const [status, setStatus] = useState('idle'); // idle, running, complete, error
@@ -109,7 +120,8 @@ function App() {
   const [isFocused, setIsFocused] = useState(false);
   
   // Sidebar Interactive State
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const isMobile = useIsMobile();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() => window.innerWidth > 768);
   const [activeSidebarTab, setActiveSidebarTab] = useState('history'); // 'history', 'agents', 'logs'
   const [historySearchQuery, setHistorySearchQuery] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
@@ -240,22 +252,28 @@ function App() {
   );
 
   return (
-    <div className="app-container" style={{ display: 'flex', height: '100vh', width: '100vw', background: 'var(--bg-color)', color: 'var(--text-primary)' }}>
+    <div className="app-container" style={{ display: 'flex', height: '100vh', width: '100vw', background: 'var(--bg-color)', color: 'var(--text-primary)', overflow: 'hidden' }}>
       <div className="grid-bg" />
+
+      {/* Mobile sidebar backdrop */}
+      {isMobile && isSidebarOpen && (
+        <div className="mobile-sidebar-backdrop" onClick={() => setIsSidebarOpen(false)} />
+      )}
 
       {/* ── Functional Sidebar ── */}
       <motion.aside 
-        animate={{ width: isSidebarOpen ? 280 : 68 }}
+        animate={{ width: isMobile ? 280 : (isSidebarOpen ? 280 : 68) }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        className={isMobile ? (isSidebarOpen ? 'mobile-sidebar-overlay' : 'mobile-sidebar-hidden') : ''}
         style={{ 
-          minWidth: isSidebarOpen ? 280 : 68,
+          minWidth: isMobile ? (isSidebarOpen ? 280 : 0) : (isSidebarOpen ? 280 : 68),
           borderRight: '1px solid var(--border-color)', 
           background: 'var(--sidebar-bg)',
           padding: '16px 12px',
-          display: 'flex',
+          display: isMobile && !isSidebarOpen ? 'none' : 'flex',
           flexDirection: 'column',
           gap: '16px',
-          zIndex: 10,
+          zIndex: isMobile ? 50 : 10,
           userSelect: 'none',
           overflow: 'hidden'
         }}
@@ -665,7 +683,7 @@ function App() {
       }}>
         
         {/* Top Header Bar */}
-        <header style={{ 
+        <header className="mobile-header" style={{ 
           height: '56px', 
           display: 'flex', 
           alignItems: 'center', 
@@ -685,8 +703,8 @@ function App() {
                 <PanelLeft size={18} />
               </button>
             )}
-            <span style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500 }}>
-              ResearchOS · Autonomous Multi-Agent Intelligence
+            <span className="mobile-header-text" style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500 }}>
+              {isMobile ? 'ResearchOS' : 'ResearchOS · Autonomous Multi-Agent Intelligence'}
             </span>
           </div>
 
@@ -695,23 +713,23 @@ function App() {
               onClick={() => setSelectedAgentDetails(AGENTS[0])}
               style={{
                 display: 'flex', alignItems: 'center', gap: '8px',
-                padding: '8px 20px', borderRadius: '999px',
+                padding: isMobile ? '6px 12px' : '8px 20px', borderRadius: '999px',
                 background: '#464646', border: 'none',
-                fontSize: '15px', color: '#ff9c59', fontWeight: 500,
+                fontSize: isMobile ? '12px' : '15px', color: '#ff9c59', fontWeight: 500,
                 cursor: 'pointer', fontFamily: 'var(--font-sans)',
                 boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)'
               }}
-              className="icon-hover"
+              className="icon-hover mobile-arch-btn"
             >
-              <Network size={18} strokeWidth={2.5} color="#ff9c59" />
-              <span>4-Agent Architecture</span>
+              <Network size={isMobile ? 16 : 18} strokeWidth={2.5} color="#ff9c59" />
+              {!isMobile && <span>4-Agent Architecture</span>}
             </button>
           </div>
         </header>
 
         {/* Results / Content Workspace */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '24px 48px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div style={{ width: '100%', maxWidth: '840px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
+        <div className="mobile-content" style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '16px 16px' : '24px 48px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div style={{ width: '100%', maxWidth: '840px', display: 'flex', flexDirection: 'column', gap: isMobile ? '20px' : '32px' }}>
 
             <AnimatePresence mode="wait">
               {results ? (
@@ -725,17 +743,17 @@ function App() {
                 >
                   {/* Topic Title */}
                   <div style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '16px' }}>
-                    <h1 className="research-serif" style={{ fontSize: '36px', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '6px' }}>
+                    <h1 className="research-serif mobile-report-title" style={{ fontSize: isMobile ? '24px' : '36px', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '6px' }}>
                       {topic}
                     </h1>
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Synthesized by ResearchOS 4-Agent Pipeline</span>
                   </div>
 
                   {/* Main Research Report Card */}
-                  <div style={{ 
+                  <div className="mobile-report-card" style={{ 
                     background: 'var(--card-bg)', 
-                    borderRadius: '20px', 
-                    padding: '36px', 
+                    borderRadius: isMobile ? '14px' : '20px', 
+                    padding: isMobile ? '20px' : '36px', 
                     border: '1px solid var(--border-color)',
                     boxShadow: '0 8px 30px rgba(0,0,0,0.3)'
                   }}>
@@ -756,10 +774,10 @@ function App() {
                   </div>
 
                   {/* Critic Feedback Card */}
-                  <div style={{ 
+                  <div className="mobile-critic-card" style={{ 
                     background: 'rgba(38, 37, 34, 0.6)', 
-                    borderRadius: '16px', 
-                    padding: '28px', 
+                    borderRadius: isMobile ? '12px' : '16px', 
+                    padding: isMobile ? '18px' : '28px', 
                     border: '1px solid rgba(196, 152, 244, 0.2)'
                   }}>
                     <div style={{ 
@@ -815,13 +833,13 @@ function App() {
 
               ) : (
                 /* Dia Hero Display Screen */
-                <div key="hero" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingTop: '110px', width: '100%' }}>
+                <div key="hero" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingTop: isMobile ? '60px' : '110px', width: '100%' }}>
                   <div style={{ marginBottom: '24px' }}>
-                    <DiaResearchLogo size={38} />
+                    <DiaResearchLogo size={isMobile ? 30 : 38} />
                   </div>
 
-                  <h1 style={{ 
-                    fontSize: '46px', 
+                  <h1 className="mobile-hero-title" style={{ 
+                    fontSize: isMobile ? '32px' : '46px', 
                     fontWeight: 450, 
                     color: 'var(--text-primary)', 
                     letterSpacing: '-1px',
@@ -838,28 +856,28 @@ function App() {
         </div>
 
         {/* ── Floating Input Box Footer (Theme Matched) ── */}
-        <div style={{ 
-          padding: '16px 32px 28px 32px',
+        <div className="mobile-input-footer" style={{ 
+          padding: isMobile ? '12px 12px 16px 12px' : '16px 32px 28px 32px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: '14px',
+          gap: isMobile ? '10px' : '14px',
           zIndex: 20
         }}>
           
           {/* Floating Search Box Card (Dark Theme Matched) */}
           <div style={{ maxWidth: '760px', width: '100%', position: 'relative' }}>
-            <div style={{
+            <div className="mobile-input-card" style={{
               background: '#262422',
               border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '24px',
+              borderRadius: isMobile ? '18px' : '24px',
               boxShadow: isFocused 
                 ? '0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(218, 119, 86, 0.4)' 
                 : '0 16px 40px rgba(0, 0, 0, 0.35)',
-              padding: '16px 20px 14px 20px',
+              padding: isMobile ? '12px 14px 10px 14px' : '16px 20px 14px 20px',
               display: 'flex',
               flexDirection: 'column',
-              gap: '14px',
+              gap: isMobile ? '10px' : '14px',
               transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
             }}>
               {/* Top Row: Search Icon + Input Textarea */}
@@ -912,28 +930,7 @@ function App() {
                 paddingTop: '8px',
                 borderTop: '1px solid rgba(255, 255, 255, 0.07)'
               }}>
-                {/* Left "+ Add tabs or files" button */}
-                <button 
-                  style={{ 
-                    background: 'none', 
-                    border: 'none', 
-                    color: 'var(--text-secondary)', 
-                    fontSize: '13px',
-                    fontWeight: 450,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    padding: '4px 6px',
-                    borderRadius: '6px',
-                    transition: 'color 0.15s ease'
-                  }}
-                  className="dia-add-btn"
-                  title="Add tabs or files context"
-                >
-                  <Plus size={15} color="var(--text-secondary)" />
-                  <span>Add tabs or files</span>
-                </button>
+
 
                 {/* Right Action Button (Terracotta Orange Circle) */}
                 <button
@@ -967,11 +964,11 @@ function App() {
             </div>
           </div>
 
-          <div style={{ textAlign: 'center', fontSize: '11px', color: 'var(--text-muted)', opacity: 0.7, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <p>ResearchOS AI Agent Pipeline · Powered by Llama 3.3 70B & Tavily API</p>
+          <div className="mobile-footer-text" style={{ textAlign: 'center', fontSize: isMobile ? '10px' : '11px', color: 'var(--text-muted)', opacity: 0.7, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <p>{isMobile ? 'ResearchOS · Llama 3.3 70B & Tavily API' : 'ResearchOS AI Agent Pipeline · Powered by Llama 3.3 70B & Tavily API'}</p>
             
             {/* User Contact Details Footer */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <div className="mobile-footer-links" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: isMobile ? '6px' : '12px', flexWrap: 'wrap' }}>
               <span>Created by Rishi Ghosh</span>
               <span>·</span>
               <a href="mailto:coderrishi183@gmail.com" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color='var(--accent-terracotta)'} onMouseOut={e => e.target.style.color='inherit'}>Email</a>
@@ -1003,7 +1000,7 @@ function App() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '24px'
+              padding: isMobile ? '12px' : '24px'
             }}
             onClick={() => setSelectedAgentDetails(null)}
           >
@@ -1013,20 +1010,23 @@ function App() {
               exit={{ scale: 0.94, opacity: 0, y: 15 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
+              className="mobile-modal-content"
               style={{
                 background: 'rgba(28, 26, 24, 0.88)',
                 backdropFilter: 'blur(30px) saturate(180%)',
                 WebkitBackdropFilter: 'blur(30px) saturate(180%)',
                 border: '1px solid rgba(255, 255, 255, 0.12)',
-                borderRadius: '24px',
+                borderRadius: isMobile ? '18px' : '24px',
                 maxWidth: '680px',
                 width: '100%',
-                padding: '36px',
+                padding: isMobile ? '24px 18px' : '36px',
                 boxShadow: '0 32px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
                 position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '24px'
+                gap: isMobile ? '16px' : '24px',
+                maxHeight: isMobile ? '85vh' : 'none',
+                overflowY: isMobile ? 'auto' : 'visible'
               }}
             >
               {/* Frosted Glass Close Button */}
@@ -1082,15 +1082,17 @@ function App() {
               </div>
 
               {/* Blurry Interactive Pipeline Navigation Bar */}
-              <div style={{
+              <div className="mobile-modal-pipeline" style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 background: 'rgba(0, 0, 0, 0.25)',
                 backdropFilter: 'blur(12px)',
-                padding: '8px 12px',
+                padding: isMobile ? '8px' : '8px 12px',
                 borderRadius: '16px',
-                border: '1px solid rgba(255, 255, 255, 0.08)'
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                flexWrap: isMobile ? 'wrap' : 'nowrap',
+                gap: isMobile ? '4px' : '0'
               }}>
                 {AGENTS.map((a, index) => {
                   const isSelected = selectedAgentDetails.id === a.id;
@@ -1102,13 +1104,13 @@ function App() {
                           background: isSelected ? `${a.color}25` : 'transparent',
                           border: isSelected ? `1px solid ${a.color}80` : '1px solid transparent',
                           borderRadius: '10px',
-                          padding: '6px 12px',
+                          padding: isMobile ? '5px 8px' : '6px 12px',
                           display: 'flex',
                           alignItems: 'center',
-                          gap: '6px',
+                          gap: '4px',
                           cursor: 'pointer',
                           color: isSelected ? 'var(--text-primary)' : 'var(--text-muted)',
-                          fontSize: '12px',
+                          fontSize: isMobile ? '11px' : '12px',
                           fontWeight: isSelected ? 600 : 400,
                           transition: 'all 0.2s ease'
                         }}
@@ -1117,7 +1119,7 @@ function App() {
                         <span>{a.name.split(' ')[0]}</span>
                       </button>
                       {index < AGENTS.length - 1 && (
-                        <ArrowRight size={12} color="var(--text-muted)" style={{ opacity: 0.3 }} />
+                        <ArrowRight size={12} color="var(--text-muted)" style={{ opacity: 0.3, display: isMobile ? 'none' : 'block' }} className="pipeline-arrow-mobile" />
                       )}
                     </React.Fragment>
                   );
@@ -1159,15 +1161,17 @@ function App() {
                 </p>
 
                 {/* Upstream ➔ Active Agent ➔ Downstream Chain */}
-                <div style={{
+                <div className="mobile-modal-chain" style={{
                   display: 'flex',
-                  alignItems: 'center',
+                  alignItems: isMobile ? 'stretch' : 'center',
                   justifyContent: 'space-between',
+                  flexDirection: isMobile ? 'column' : 'row',
                   background: 'rgba(0, 0, 0, 0.25)',
                   backdropFilter: 'blur(10px)',
-                  padding: '14px 18px',
+                  padding: isMobile ? '12px' : '14px 18px',
                   borderRadius: '14px',
-                  border: '1px solid rgba(255, 255, 255, 0.06)'
+                  border: '1px solid rgba(255, 255, 255, 0.06)',
+                  gap: isMobile ? '8px' : '0'
                 }}>
                   <div style={{ textAlign: 'center' }}>
                     <span style={{ fontSize: '9px', color: 'var(--text-muted)', letterSpacing: '0.5px', fontWeight: 600, display: 'block', marginBottom: '4px' }}>UPSTREAM DATA</span>
@@ -1197,7 +1201,7 @@ function App() {
               </div>
 
               {/* Data Payload Details Glass Cards */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <div className="mobile-data-grid" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '12px' }}>
                 <div style={{ background: 'rgba(255, 255, 255, 0.025)', backdropFilter: 'blur(10px)', padding: '14px 16px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                   <span style={{ fontSize: '9px', color: 'var(--text-muted)', fontWeight: 700, letterSpacing: '0.5px', display: 'block', marginBottom: '4px' }}>INPUT DATA FORMAT</span>
                   <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{selectedAgentDetails.inputData}</span>
