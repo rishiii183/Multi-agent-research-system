@@ -4,7 +4,7 @@ import {
   ChevronRight, CheckCircle2, Loader2, Download, FileText, MessageSquare, 
   ChevronDown, ChevronUp, Sparkles, Globe, Cpu, ArrowUp, CornerDownLeft, 
   Plus, Clock, Trash2, History, PanelLeft, X, Layers, AlertCircle, Compass, 
-  ExternalLink, ArrowRight, Info, Network, GitCommit, Layers3
+  ExternalLink, ArrowRight, Info, Network, GitCommit, Layers3, Menu
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
@@ -111,6 +111,7 @@ function useIsMobile(breakpoint = 768) {
 
 function App() {
   const [topic, setTopic] = useState('');
+  const [searchedTopic, setSearchedTopic] = useState('');
   const [status, setStatus] = useState('idle'); // idle, running, complete, error
   const [currentStep, setCurrentStep] = useState(null);
   const [results, setResults] = useState(null);
@@ -141,6 +142,7 @@ function App() {
   });
 
   const logEndRef = useRef(null);
+  const contentRef = useRef(null);
 
   const addLog = (msg, type = 'info') => {
     setLogs(prev => [...prev, { msg, type, time: new Date().toLocaleTimeString() }]);
@@ -163,6 +165,11 @@ function App() {
     setResults(null);
     setShowRawSearch(false);
     setShowScraped(false);
+    setSearchedTopic(targetTopic);
+    setTopic('');
+    
+    // Scroll content area to top so user sees the loading state
+    contentRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     
     addLog(`Initializing ResearchOS pipeline for: "${targetTopic}"`, 'system');
     
@@ -218,7 +225,8 @@ function App() {
   };
 
   const handleSelectHistory = (item) => {
-    setTopic(item.topic);
+    setTopic('');
+    setSearchedTopic(item.topic);
     setResults(item.results);
     setStatus('complete');
   };
@@ -251,6 +259,11 @@ function App() {
     item.topic.toLowerCase().includes(historySearchQuery.toLowerCase().trim())
   );
 
+  // For history sidebar: check if a result is currently selected
+  const isHistoryItemSelected = (item) => {
+    return results && searchedTopic.toLowerCase() === item.topic.toLowerCase();
+  };
+
   return (
     <div className="app-container" style={{ display: 'flex', height: '100vh', width: '100vw', background: 'var(--bg-color)', color: 'var(--text-primary)', overflow: 'hidden' }}>
       <div className="grid-bg" />
@@ -262,17 +275,22 @@ function App() {
 
       {/* ── Functional Sidebar ── */}
       <motion.aside 
-        animate={{ width: isMobile ? 280 : (isSidebarOpen ? 280 : 68) }}
+        animate={{ 
+          width: isSidebarOpen ? 280 : 0,
+          paddingLeft: isSidebarOpen ? 12 : 0,
+          paddingRight: isSidebarOpen ? 12 : 0
+        }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         className={isMobile ? (isSidebarOpen ? 'mobile-sidebar-overlay' : 'mobile-sidebar-hidden') : ''}
         style={{ 
-          minWidth: isMobile ? (isSidebarOpen ? 280 : 0) : (isSidebarOpen ? 280 : 68),
-          borderRight: '1px solid var(--border-color)', 
+          minWidth: isSidebarOpen ? 280 : 0,
+          borderRight: isSidebarOpen ? '1px solid var(--border-color)' : 'none', 
           background: 'var(--sidebar-bg)',
-          padding: '16px 12px',
+          paddingTop: '16px',
+          paddingBottom: '16px',
           display: isMobile && !isSidebarOpen ? 'none' : 'flex',
           flexDirection: 'column',
-          gap: '16px',
+          gap: isSidebarOpen ? '16px' : '0px',
           zIndex: isMobile ? 50 : 10,
           userSelect: 'none',
           overflow: 'hidden'
@@ -450,7 +468,7 @@ function App() {
                     </div>
                   ) : (
                     filteredHistory.map((item) => {
-                      const isSelected = results && topic.toLowerCase() === item.topic.toLowerCase();
+                      const isSelected = results && searchedTopic.toLowerCase() === item.topic.toLowerCase();
                       return (
                         <div
                           key={item.id}
@@ -698,9 +716,9 @@ function App() {
                 onClick={() => setIsSidebarOpen(true)}
                 style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '6px', borderRadius: '6px', display: 'flex', alignItems: 'center' }}
                 className="icon-hover"
-                title="Expand Sidebar"
+                title="Open Sidebar"
               >
-                <PanelLeft size={18} />
+                <Menu size={20} />
               </button>
             )}
             <span className="mobile-header-text" style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500 }}>
@@ -728,7 +746,7 @@ function App() {
         </header>
 
         {/* Results / Content Workspace */}
-        <div className="mobile-content" style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '16px 16px' : '24px 48px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div ref={contentRef} className="mobile-content" style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '16px 16px' : '24px 48px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div style={{ width: '100%', maxWidth: '840px', display: 'flex', flexDirection: 'column', gap: isMobile ? '20px' : '32px' }}>
 
             <AnimatePresence mode="wait">
@@ -744,7 +762,7 @@ function App() {
                   {/* Topic Title */}
                   <div style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '16px' }}>
                     <h1 className="research-serif mobile-report-title" style={{ fontSize: isMobile ? '24px' : '36px', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '6px' }}>
-                      {topic}
+                      {searchedTopic}
                     </h1>
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Synthesized by ResearchOS 4-Agent Pipeline</span>
                   </div>
@@ -813,7 +831,7 @@ function App() {
                   <DiaResearchLogo size={48} />
                   <div style={{ textAlign: 'center' }}>
                     <p className="research-serif" style={{ fontSize: '28px', color: 'var(--text-primary)', marginBottom: '8px' }}>
-                      Investigating "{topic}"
+                      Investigating "{searchedTopic}"
                     </p>
                     <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                       Search, Reader, Writer, and Critic agents processing query...
