@@ -503,7 +503,7 @@ function App() {
                   </button>
                 )}
               </div>
-            ) : activeSidebarTab === 'agents' ? (
+            ) : (
               /* Interactive Agents Tab (Tap agent for details & connections) */
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ fontSize: '10px', color: 'var(--text-muted)', padding: '0 4px 4px 4px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -590,6 +590,7 @@ function App() {
                     </div>
                   );
                 })}
+              </div>
             )
           ) : (
             /* Icon-only Collapsed Mode Navigation */
