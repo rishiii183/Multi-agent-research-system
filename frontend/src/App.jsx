@@ -399,28 +399,6 @@ function App() {
               <span>Agents</span>
             </button>
 
-            <button
-              onClick={() => setActiveSidebarTab('logs')}
-              style={{
-                flex: 1,
-                padding: '6px 8px',
-                borderRadius: '6px',
-                border: 'none',
-                background: activeSidebarTab === 'logs' ? 'rgba(218, 119, 86, 0.15)' : 'transparent',
-                color: activeSidebarTab === 'logs' ? 'var(--accent-terracotta)' : 'var(--text-muted)',
-                fontSize: '11px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '5px',
-                transition: 'all 0.15s'
-              }}
-            >
-              <Terminal size={13} />
-              <span>Logs</span>
-            </button>
           </div>
         )}
 
@@ -612,30 +590,6 @@ function App() {
                     </div>
                   );
                 })}
-              </div>
-            ) : (
-              /* Real-time Logs Tab */
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontFamily: 'var(--font-mono)', fontSize: '11px' }}>
-                {logs.length === 0 ? (
-                  <div style={{ color: 'var(--text-muted)', fontSize: '11px', textAlign: 'center', padding: '20px 0' }}>
-                    No execution logs yet
-                  </div>
-                ) : (
-                  logs.map((l, i) => (
-                    <div key={i} style={{ 
-                      padding: '6px 8px', 
-                      borderRadius: '4px', 
-                      background: 'rgba(0,0,0,0.2)',
-                      color: l.type === 'error' ? '#f87171' : l.type === 'success' ? '#4ade80' : l.type === 'system' ? '#38bdf8' : 'var(--text-secondary)',
-                      lineHeight: '1.4'
-                    }}>
-                      <span style={{ opacity: 0.5, marginRight: '6px' }}>[{l.time}]</span>
-                      {l.msg}
-                    </div>
-                  ))
-                )}
-                <div ref={logEndRef} />
-              </div>
             )
           ) : (
             /* Icon-only Collapsed Mode Navigation */
@@ -658,14 +612,6 @@ function App() {
                 <Cpu size={18} />
               </button>
 
-              <button 
-                onClick={() => { setIsSidebarOpen(true); setActiveSidebarTab('logs'); }} 
-                className="icon-hover"
-                style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', padding: '8px', borderRadius: '6px' }}
-                title="Logs Console"
-              >
-                <Terminal size={18} />
-              </button>
             </div>
           )}
         </div>
