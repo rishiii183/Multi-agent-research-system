@@ -1,4 +1,4 @@
-# ⬡ ResearchOS — Autonomous Multi-Agent Intelligence Pipeline
+# ResearchOS — Autonomous Multi-Agent Intelligence Pipeline
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -12,29 +12,29 @@
 
 ---
 
-## 📸 Overview & Key Capabilities
+## Overview & Key Capabilities
 
-- 🤖 **Autonomous Multi-Agent Workflow**: Sequential collaboration between 4 specialized agents (Search, Reader, Writer, Critic).
-- ⚡ **Ultra-Fast Inference**: Driven by Groq's low-latency Llama 3.3 70B model for fast, comprehensive research reports.
-- 🌐 **Real-Time Live Web Discovery**: Uses **Tavily AI Search API** to fetch high-authority web pages and raw search snippets.
-- 🧹 **Deep Web Scraping & Noise Reduction**: **BeautifulSoup4** extracts high-signal text while stripping script, navigation, and advertisement clutter.
-- ⚖️ **Adversarial Quality Auditing**: Dedicated Critic agent performs strict evaluations, outputting numerical quality scores (0-10), strengths, and key areas for improvement.
-- 💻 **Modern Interactive Dashboard**: High-aesthetic React frontend featuring live agent phase tracking, interactive DAG visualization, execution logs, research history, and clean Markdown rendering.
-- 🚀 **Production Ready Deployment**: Pre-configured `render.yaml` for instant cloud deployment on **Render**.
+- **Autonomous Multi-Agent Workflow**: Sequential collaboration between 4 specialized agents (Search, Reader, Writer, Critic).
+- **Ultra-Fast Inference**: Driven by Groq's low-latency Llama 3.3 70B model for fast, comprehensive research reports.
+- **Real-Time Live Web Discovery**: Uses **Tavily AI Search API** to fetch high-authority web pages and raw search snippets.
+- **Deep Web Scraping & Noise Reduction**: **BeautifulSoup4** extracts high-signal text while stripping script, navigation, and advertisement clutter.
+- **Adversarial Quality Auditing**: Dedicated Critic agent performs strict evaluations, outputting numerical quality scores (0-10), strengths, and key areas for improvement.
+- **Modern Interactive Dashboard**: High-aesthetic React frontend featuring live agent phase tracking, interactive DAG visualization, execution logs, research history, and clean Markdown rendering.
+- **Production Ready Deployment**: Pre-configured `render.yaml` for instant cloud deployment on **Render**.
 
 ---
 
-## 🛰️ System Architecture
+## System Architecture
 
 ResearchOS utilizes a **Directed Acyclic Graph (DAG)** workflow where data passes through distinct cognitive stages. Each agent enriches the system state before passing control to the next specialist.
 
 ```mermaid
 graph TD
-    User([👤 User Research Query]) -->|1. Research Topic| SearchAgent[🔍 Search Agent]
-    SearchAgent -->|2. Web URLs & Snippets| ReaderAgent[📖 Reader Agent]
-    ReaderAgent -->|3. Clean Scraped Content| WriterChain[✍️ Writer Chain]
-    WriterChain -->|4. Structured Markdown Report| CriticChain[⚖️ Critic Chain]
-    CriticChain -->|5. Verified Report + Score & Audit Notes| UI[🖥️ Interactive Research Dashboard]
+    User([User Research Query]) -->|1. Research Topic| SearchAgent[Search Agent]
+    SearchAgent -->|2. Web URLs & Snippets| ReaderAgent[Reader Agent]
+    ReaderAgent -->|3. Clean Scraped Content| WriterChain[Writer Chain]
+    WriterChain -->|4. Structured Markdown Report| CriticChain[Critic Chain]
+    CriticChain -->|5. Verified Report + Score & Audit Notes| UI[Interactive Research Dashboard]
 
     subgraph Agent Workforce
         SearchAgent
@@ -46,18 +46,18 @@ graph TD
 
 ---
 
-## 🧬 Agent Breakdown
+## Agent Breakdown
 
 | Agent / Chain | Role | Tools / Model | Responsibilities & Outputs |
 | :--- | :--- | :--- | :--- |
-| **🔍 Search Agent** | Web Explorer | `Tavily Search API`<br>`Llama-3.3-70b-versatile` | Queries live web search engines, discovers high-authority sources, and extracts search result metadata. |
-| **📖 Reader Agent** | Content Scraper | `BeautifulSoup4`<br>`Requests` | Parses top target URLs, removes ads/script noise, and isolates core signals into clean text data blocks. |
-| **✍️ Writer Chain** | Synthesis Expert | `LangChain Expression Language`<br>`Llama-3.3-70b-versatile` | Synthesizes scraped content into a structured executive report complete with findings, conclusions, and cited sources. |
-| **⚖️ Critic Chain** | Quality Auditor | `LangChain Expression Language`<br>`Llama-3.3-70b-versatile` | Conducts adversarial evaluation of the draft report, assigning a score (0-10), listing strengths, and noting improvement areas. |
+| **Search Agent** | Web Explorer | `Tavily Search API`<br>`Llama-3.3-70b-versatile` | Queries live web search engines, discovers high-authority sources, and extracts search result metadata. |
+| **Reader Agent** | Content Scraper | `BeautifulSoup4`<br>`Requests` | Parses top target URLs, removes ads/script noise, and isolates core signals into clean text data blocks. |
+| **Writer Chain** | Synthesis Expert | `LangChain Expression Language`<br>`Llama-3.3-70b-versatile` | Synthesizes scraped content into a structured executive report complete with findings, conclusions, and cited sources. |
+| **Critic Chain** | Quality Auditor | `LangChain Expression Language`<br>`Llama-3.3-70b-versatile` | Conducts adversarial evaluation of the draft report, assigning a score (0-10), listing strengths, and noting improvement areas. |
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 Multi-agent-research-system/
@@ -84,7 +84,7 @@ Multi-agent-research-system/
 
 ---
 
-## ⚡ Quick Start & Setup
+## Quick Start & Setup
 
 ### Prerequisites
 
@@ -165,7 +165,7 @@ TAVILY_API_KEY=tvly-your_tavily_api_key_here
 
 ---
 
-## 🔌 API Reference
+## API Reference
 
 ### POST `/api/research`
 
@@ -190,7 +190,7 @@ Executes the autonomous multi-agent research pipeline for a given topic.
 
 ---
 
-## 🛠️ Built With
+## Built With
 
 - **Framework**: [FastAPI](https://fastapi.tiangolo.com/) + [Uvicorn](https://www.uvicorn.org/)
 - **AI / LLM Orchestration**: [LangChain](https://www.langchain.com/) & [LangGraph](https://www.langchain.com/langgraph)
@@ -203,7 +203,7 @@ Executes the autonomous multi-agent research pipeline for a given topic.
 
 ---
 
-## ☁️ Deployment
+## Deployment
 
 ### Render Deployment (Backend)
 
@@ -216,6 +216,6 @@ The repository includes a ready-to-use [`render.yaml`](file:///c:/Users/ruma2/Do
 
 ---
 
-## 📄 License
+## License
 
 Distributed under the **MIT License**. See `LICENSE` for details.
