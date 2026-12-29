@@ -2,26 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      let theme;
+      try { theme = localStorage.getItem("researchos-theme"); } catch {}
+      document.documentElement.dataset.theme = ["dark", "light"].includes(theme)
+        ? theme : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ResearchOS | AI-Powered Multi-Agent Research System</title>
     <meta name="description" content="ResearchOS is an advanced, multi-agent AI research pipeline powered by Llama 3.3 70B and Tavily. Automate deep web exploration, data extraction, and report synthesis in seconds." />
-    <link rel="canonical" href="https://multi-agent-research-system.vercel.app/" />
+    <link rel="canonical" href="https://multi-agent-research-system-six.vercel.app/" />
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://multi-agent-research-system.vercel.app/" />
+    <meta property="og:url" content="https://multi-agent-research-system-six.vercel.app/" />
     <meta property="og:title" content="ResearchOS | AI-Powered Multi-Agent Research System" />
     <meta property="og:description" content="Automate deep web exploration and report synthesis with this multi-agent AI pipeline." />
     <!-- Ensure you add an actual image to public/og-image.jpg when ready -->
-    <meta property="og:image" content="https://multi-agent-research-system.vercel.app/og-image.jpg" />
+    <meta property="og:image" content="https://multi-agent-research-system-six.vercel.app/og-image.jpg" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://multi-agent-research-system.vercel.app/" />
+    <meta property="twitter:url" content="https://multi-agent-research-system-six.vercel.app/" />
     <meta property="twitter:title" content="ResearchOS | AI-Powered Multi-Agent Research System" />
     <meta property="twitter:description" content="Automate deep web exploration and report synthesis with this multi-agent AI pipeline." />
-    <meta property="twitter:image" content="https://multi-agent-research-system.vercel.app/og-image.jpg" />
+    <meta property="twitter:image" content="https://multi-agent-research-system-six.vercel.app/og-image.jpg" />
 
     <!-- JSON-LD Structured Data for AEO/GEO -->
     <script type="application/ld+json">
@@ -34,7 +40,7 @@
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web",
           "description": "An advanced, multi-agent AI research pipeline powered by Llama 3.3 70B and Tavily. Automates deep web exploration, data extraction, and report synthesis.",
-          "url": "https://multi-agent-research-system.vercel.app/",
+          "url": "https://multi-agent-research-system-six.vercel.app/",
           "author": {
             "@type": "Person",
             "name": "Rishi Ghosh",
@@ -44,8 +50,8 @@
         {
           "@type": "Organization",
           "name": "ResearchOS",
-          "url": "https://multi-agent-research-system.vercel.app/",
-          "logo": "https://multi-agent-research-system.vercel.app/favicon.svg"
+          "url": "https://multi-agent-research-system-six.vercel.app/",
+          "logo": "https://multi-agent-research-system-six.vercel.app/favicon.svg"
         }
       ]
     }
